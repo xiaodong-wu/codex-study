@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>附录 D · 常见踩坑全集 · Codex 中文教程（神灯资讯）</title>
 <meta name="description" content="Codex 中文教程常见踩坑全集:环境安装、登录网络、Codex App、CLI、插件、Import、Remote、Computer History、Worktree、MCP、浏览器、部署和域名的可搜索排错清单。" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/layout.css?v=20260731-voice-projects" />
-<link rel="stylesheet" href="../assets/css/components.css?v=20260623-figure-fit" />
-<link rel="stylesheet" href="../assets/css/prose.css" />
+<link rel="stylesheet" href="../assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/prose.css?v=20261201" />
+<link rel="icon" href="../assets/img/brand/codex-app-logo.png" />
 </head>
 <body data-title="附录 D · 常见踩坑全集" data-chapter="appendix-d">
 <header class="site-header" id="site-header"></header>
@@ -17,7 +18,7 @@
   <aside class="sidebar" id="sidebar"></aside>
 
   <article class="content prose">
-    <span class="chapter-meta">附录 D · 最新补充 2026-10-29</span>
+    <span class="chapter-meta">附录 D · 最新补充 2026-12-01</span>
     <h1>常见踩坑全集索引</h1>
     <p class="chapter-lede">每章末尾的「常见踩坑」卡片散落在各处,这里按问题类型聚合成一张速查地图。你卡住时,先到这里按现象找对应小节。</p>
 
@@ -523,13 +524,22 @@
       </details>
     </div>
 
+    <h2 id="current-troubleshooting">新版界面与功能迁移</h2>
+    <div class="pitfall-group">
+      <details class="pitfall" data-keywords="6.2 Astra Sol model not found 模型 更新 0.172"><summary>更新后还是找不到 GPT-6.2?</summary><div class="pitfall__body"><p>桌面端与 CLI 分别更新。先在 Work / Codex 的模型列表确认账号、工作区与管理员策略;CLI 用 <code>/model</code> 查看,不要仅凭手填名称判断已有权限。先用列表中可用的模型继续。<a href="../app/08-work-agents.html#gpt-56">模型选择与官方来源</a></p></div></details>
+      <details class="pitfall" data-keywords="CSV ZIP 预览 View source 表格 压缩包 解压"><summary>CSV 还是文字,ZIP 也没有内容预览?</summary><div class="pitfall__body"><p>先确认是桌面 App 文件面板,而非 CLI 文本输出,再检查桌面版本。CSV 预览记录在 26.1120,ZIP 浏览在 26.1117。查看实际文件是否存在、是否损坏;不要为预览运行压缩包里的程序。<a href="../app/13-current-updates.html#desktop">版本说明</a></p></div></details>
+      <details class="pitfall" data-keywords="resume 自动恢复 中断 24 小时 重复 发送 部署"><summary>重开 App 后任务自动继续了,要不要重发?</summary><div class="pitfall__body"><p>先看原任务状态。符合条件的近期本地对话可能自动恢复,不要再新开同样的任务。去目标服务核对是否已发送、提交或部署,只重试未完成部分。恢复条件见<a href="../app/02-threads-modes.html#fork-recover">对话恢复说明</a>。</p></div></details>
+      <details class="pitfall" data-keywords="MCP stdio lazy startup 缓存 延迟 启动 tools"><summary>MCP 没有马上启动,是不是坏了?</summary><div class="pitfall__body"><p>新版可选 stdio 服务有工具缓存时会延迟到首次调用再启动。先试一个只读请求,失败后再查服务状态、日志和凭据。不要把所有服务设成必需,也不要关闭沙盒。<a href="../chapters/03-codex-basics.html#cli-0161">MCP 操作与版本来源</a></p></div></details>
+      <details class="pitfall" data-keywords="features.multi_agent agents.enabled code_mode_host_grpc deprecated 弃用 配置"><summary>升级后提示配置已弃用,能直接删配置文件吗?</summary><div class="pitfall__body"><p>不要整份删除。先备份,按警告定位键名。多智能体配置迁移到 <code>agents.enabled</code>;旧 gRPC 开关无需再开启。逐项调整后重新检查,不要动其他提供商或凭据设置。<a href="../app/13-current-updates.html#removed">迁移表与官方配置参考</a></p></div></details>
+    </div>
+
     <h2 id="october-troubleshooting">10 月更新后遇到的问题</h2>
     <div class="pitfall-group">
       <details class="pitfall" data-keywords="Terra gpt-6.1-terra model not found 找不到 模型 UAE Work Chat Advanced">
         <summary>为什么找不到 GPT-6.1 Terra,手填名称也报错?</summary>
         <div class="pitfall__body"><dl>
           <dt>先查什么</dt><dd>Terra 面向支持套餐的 Work / Codex,不是 Chat 模型。还受管理员、推理驻留和客户端版本限制。</dd>
-          <dt>怎么处理</dt><dd>在 Work / Codex 的 Advanced 模型列表确认;CLI 至少 0.159.0,可按教程升到 0.165.0。没有权限就用账号实际可选的模型,别无限重试同一名称。0.165 对 model-not-found 会停止重试并保留错误,这是预期行为。</dd>
+          <dt>怎么处理</dt><dd>在 Work / Codex 的 Advanced 模型列表确认;CLI 至少 0.159.0,可按教程升到 0.172.0。没有权限就用账号实际可选的模型,别无限重试同一名称。0.165 对 model-not-found 会停止重试并保留错误,这是预期行为。</dd>
           <dt>相关章节</dt><dd><a href="../app/08-work-agents.html#gpt-56">模型范围</a>; <a href="../app/12-october-updates.html#cli">CLI 版本与来源</a></dd>
         </dl></div>
       </details>
@@ -645,15 +655,15 @@
         <summary>已经升级了,为什么模型列表没有 GPT-6.1 Sol?</summary>
         <div class="pitfall__body"><dl>
           <dt>先看哪里</dt><dd>确认是在 Work / Codex,而不是普通 Chat;再核对账号套餐、工作区和客户端版本。</dd>
-          <dt>怎么处理</dt><dd>Free / Go 不在首发范围,Enterprise / Edu 默认需要管理员开启。符合范围也可能仍在分批开放,先用当前可选模型。不要为了找入口购买来路不明的账号或修改权限文件。</dd>
-          <dt>参考来源</dt><dd><a href="https://learn.chatgpt.com/docs/models">官方模型范围</a>; <a href="../app/11-september-updates.html#astra">新模型上手</a></dd>
+          <dt>怎么处理</dt><dd>先按当前官方模型页和工作区策略核对是否可用,不要继续把旧的首发或灰度范围当作永久限制。日常工作也可考虑账号已有的 6.2 Sol。不要为了找入口购买来路不明的账号或修改权限文件。</dd>
+          <dt>参考来源</dt><dd><a href="https://learn.chatgpt.com/docs/models">官方模型范围</a>; <a href="../app/08-work-agents.html#gpt-56">新模型上手</a></dd>
         </dl></div>
       </details>
-      <details class="pitfall" data-keywords="Ultrafast Ultra Fast 8x 加速 额度 消耗 用量 Pro 500 Luna">
+      <details class="pitfall" data-keywords="Ultrafast Ultra Fast 6.2 6.1 Sol Astra 加速 额度 消耗 用量 Pro 200 500 Luna">
         <summary>找不到 Ultrafast,或者开了加速后额度消耗很快</summary>
         <div class="pitfall__body"><dl>
           <dt>常见原因</dt><dd>Ultra 是推理与多智能体档位,Ultrafast 是速度档位,有独立的模型、套餐和管理员限制。</dd>
-          <dt>怎么处理</dt><dd>先切回 Standard 核对用量。当前 Astra 和 6.1 Sol 均支持有资格的 Ultrafast,但要符合 Pro $500 或 Enterprise / Edu、地区和管理员条件。GPT-6 Luna 仍没有 Ultra。更多额度不代表能解锁套餐外功能,用量倍率也不是速度倍率。</dd>
+          <dt>怎么处理</dt><dd>先切回 Standard 核对用量。6.2 Sol 的 Ultrafast 支持 Pro $200,Pro $500 可用 6.2 Astra / Sol;Enterprise / Edu 需符合工作区和管理员条件。6.2 Ultrafast 推理驻留仅美国。GPT-6 Luna 仍没有 Ultra。更多额度不代表能解锁套餐外功能,用量倍率也不是速度倍率。</dd>
           <dt>参考来源</dt><dd><a href="https://learn.chatgpt.com/docs/agent-configuration/speed">官方 Speed</a>; <a href="../app/08-work-agents.html#reasoning">档位对照</a></dd>
         </dl></div>
       </details>
@@ -1029,10 +1039,10 @@
 
 <footer class="site-footer" id="site-footer"></footer>
 
-<script src="../assets/js/nav.js?v=20261029-october"></script>
+<script src="../assets/js/nav.js?v=20261201"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/toc.js"></script>
 <script src="../assets/js/pitfall-search.js?v=20260623-pitfall-search"></script>
-<script src="../assets/js/code.js"></script>
+<script src="../assets/js/code.js?v=20261201"></script>
 </body>
 </html>

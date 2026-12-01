@@ -2,7 +2,7 @@
 
 面向零编程基础读者的中文教程网站,现在分成两条路线:
 
-1. **ChatGPT 桌面端里的 Codex 教程**:偏图文、偏口语化,适合完全没有编程基础的人先上手。覆盖 Chat / Work / Codex、项目/任务、Local/Worktree/Cloud、Review、浏览器标注、多浏览器扩展、WebMCP、Computer Use、定时与事件触发任务、技能、插件、GPT-6 Astra、GPT-5.6、多智能体、Voice、Codex Remote、Computer History、Agent 导入、线程分享、设置和安全边界。
+1. **ChatGPT 桌面端里的 Codex 教程**:偏图文、偏口语化,适合完全没有编程基础的人先上手。覆盖 Chat / Work / Codex、项目/任务、Local/Worktree/Cloud、Review、浏览器标注、多浏览器扩展、WebMCP、Computer Use、定时与事件触发任务、技能、插件、GPT-6.2 Astra / Sol、多智能体、Voice、Codex Remote、Computer History、Agent 导入、线程分享、设置和安全边界。
 2. **Codex CLI 教程**:保留原来的终端路线,教读者用 OpenAI Codex CLI 做出可上线的产品官网。
 
 ## 本地预览
@@ -26,13 +26,13 @@ python3 -m http.server 8000
 ├── 404.html
 ├── _headers                         Cloudflare Pages 响应头配置
 ├── wrangler.toml                    Cloudflare Pages / Wrangler 配置
-├── app/                             桌面端 App 教程 13 章(A0-A12)
+├── app/                             桌面端教程 10 章 + 当前更新 + 3 篇历史记录
 ├── chapters/                        Codex CLI 教程 12 章(00-11)
 ├── appendix/                        附录 4 篇(A-D)
 ├── partials/                        全站共用 sidebar / header / footer
 ├── assets/
-│   ├── css/                         base / layout / components / prose
-│   ├── js/                          nav / progress / toc / code
+│   ├── css/                         base / layout / components / prose / home
+│   ├── js/                          nav / progress / toc / code / home / pitfall-search
 │   └── img/                         章节示意图与截图素材
 └── README.md
 ```
@@ -60,9 +60,10 @@ python3 -m http.server 8000
 - App A7 · 插件功能全指南
 - App A8 · Chat、Work、Codex、模型与多智能体
 - App A9 · 语音协作、多文件夹项目与移动端
-- App A10 · 2026 年 8 月功能更新
-- App A11 · 2026 年 9 月功能更新
-- App A12 · 2026 年 10 月功能更新
+- 当前更新 · 最新功能与旧入口迁移（A13）
+- 历史 A10 · 2026 年 8 月功能更新
+- 历史 A11 · 2026 年 9 月功能更新
+- 历史 A12 · 2026 年 10 月功能更新
 
 完整 CLI 正文章节:
 - 第 00 章 · 写在前面
@@ -84,13 +85,13 @@ python3 -m http.server 8000
 
 当前状态:App 教程、CLI 教程和附录都已扩写为完整正文版本。
 
-本次 App 教程已做二次扩写:
+早期内容扩写记录（不作为当前版本说明）:
 - A0 增加界面四区读法、新手第一周范围和练习。
 - A1 增加登录后检查、审批弹窗判断和第一次卡住时的提问方式。
 - A2 增加线程生命周期、模式示例、Handoff、本地环境动作说明。
 - A3 增加 Review 范围、行内评论流程、Staged/Unstaged、PR 评论、保存前检查。
 - A4 增加内置浏览器入口、标注流程、Developer mode、Chrome 权限、Computer Use 设置、Appshots 步骤。
-- A5 增加 Triage、耐用自动化提示词、技能/插件/MCP 选择表、AGENTS.md 示例。
+- A5 增加自动化结果查看、耐用自动化提示词、技能/插件/MCP 选择表、AGENTS.md 示例。
 - A6 增加推荐初始设置、命令菜单、权限范围、故障入口、Deep links 和设置体检。
 - A7 新增插件专章,说明插件是什么、怎么安装、已知插件能做什么、怎样控制授权和写入风险。
 - A8 新增模型与多智能体专章,说明 Chat / Work / Codex、GPT-6 Astra、GPT-5.6、Sol / Terra / Luna、Max / Ultra、多智能体、Goal、文件标注和 Visualize。
@@ -98,7 +99,7 @@ python3 -m http.server 8000
 - A10 新增 2026 年 8 月更新专章,说明多浏览器扩展、WebMCP、事件触发任务、Apple Messages、线程分享、Computer History、Agent 导入、Codex Remote、CLI 0.149 和 GPT-5.4 迁移。
 - A11 的 2026 年 9 月更新专章已补充到 9 月 30 日核对结果,保留月初功能,增加 6.1 Sol、跨设备 Work、dots、云端环境、插件扩展、Security Cloud 与 CLI 0.159.2。
 
-本次最新功能补充:
+早期功能补充记录（当时状态）:
 - A0 增加 Codex 桌面端最新功能总览:Worktree、线程自动化、内置浏览器、Computer Use、Appshots、Skills、Memories。
 - A2 补充 Worktree 隔离、后台任务、旧 Worktree 清理和 `.worktreeinclude` 的新手解释。
 - A4 补充内置浏览器适用范围、Developer mode 调试边界、Computer Use 权限边界和 `$imagegen` 图片生成示例。
@@ -116,7 +117,18 @@ python3 -m http.server 8000
 
 ## 继续维护内容
 
-### 2026-10-29 本轮补充
+### 2026-12-01 内容核对与界面重设计
+
+- 新增 A13 当前更新页:桌面 26.1120 / CLI 0.172.0 / iOS 1.2026.314,分别记录发布日期,不把核对日期当发布日期。
+- 正文同步 6.2 模型与速度范围、CSV / ZIP 预览、本地对话分叉与恢复、输入预测扩展范围、Scheduled 入口、SVG & 3D Design 插件和手机旁聊。
+- CLI 手册按现行操作重整,使用 /agents 与 /subagents;移除速查表中的已删除命令,弃用配置集中到迁移表。旧锚点保留。
+- 首页重做为双路线目录,增加本地章节搜索与路线筛选。阅读页统一为白底、墨色文字、绿色主色,改进表格、图片和手机目录。
+- 历史 A10–A12 从主课程移至折叠历史区,加历史提示,不宣称历史套餐条件仍然有效。
+- 附录 D 新增 5 个可搜索问题,同步模型和速度条件。
+- 所有共享资源使用 20261201 缓存版本;图片沿用本地资源,不引入远程字体或前端框架。
+- 新增验证脚本: `python3 scripts/check_site.py`,检查站内页面、锚点、图片及静态资源引用。Lucide 图标许可在 `assets/img/icons/LICENSE`。
+
+### 2026-10-29 历史补充
 
 - A12 更新十月功能导读;A6 补充 Composer Predictions 操作、关闭入口、账号条件及草稿不会自动发送的边界。
 - A8 补充 GPT-6.1 Terra,更新 Sol Ultrafast 的资格与用量,把 GPT-5.5 迁移从预告改为已生效;API Key 登录不受此次退役影响。
@@ -128,7 +140,7 @@ python3 -m http.server 8000
 
 ### 2026-10-08 历史补充
 
-以下记录当时的维护情况;安装版本、模型退役和 Daybreak 默认规则以 10 月 29 日补充及当前正文为准。
+以下记录当时的维护情况;安装版本、模型退役和 Daybreak 默认规则以 12 月 1 日补充及当前正文为准。
 
 - 新增 A12 十月更新专章,连接首页、侧边栏、A0 和 A11 前后章导航。保留九月历史,不把 CLI / iOS 更新写成桌面 App 同日发布。
 - A7 / CLI 第 03 章 / 附录 C:补充 `/mcp login <name>`、语音输入输出设备与通道,安装示例更新到 CLI 0.161.0。
@@ -168,7 +180,7 @@ python3 -m http.server 8000
 
 ## 官方资料维护
 
-App 教程内容参考 OpenAI 官方文档,本次整理日期为 2026-10-29,查到的最新带日期产品更新记录到 2026-10-27,并核对模型、输入预测、速度档和 Security 专项说明。核对日期不等于功能发布日期,不同端与插件版本分开记录。维护时优先核对:
+App 教程本次核对于 2026-12-01。桌面端记录截至 11 月 23 日,CLI 截至 11 月 24 日,iOS 截至 11 月 18 日。模型、插件、输入预测等另核对当前专项文档;功能受平台与账号权限限制。维护时优先核对:
 
 - Changelog: <https://learn.chatgpt.com/docs/changelog>
 - Composer Predictions: <https://learn.chatgpt.com/docs/features/composer-predictions>

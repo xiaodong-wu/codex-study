@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>App 第 05 章 · 自动化、技能和外部工具 · Codex 中文教程（神灯资讯）</title>
 <meta name="description" content="Codex 桌面端 App 的自动化、线程自动化、技能、插件、MCP、记忆、AGENTS.md 和外部工具连接的通俗说明。" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/layout.css?v=20260731-voice-projects" />
-<link rel="stylesheet" href="../assets/css/components.css?v=20260623-figure-fit" />
-<link rel="stylesheet" href="../assets/css/prose.css" />
+<link rel="stylesheet" href="../assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/prose.css?v=20261201" />
+<link rel="icon" href="../assets/img/brand/codex-app-logo.png" />
 </head>
 <body data-title="App 第 05 章 · 自动化、技能和外部工具" data-chapter="app-05-automation">
 <header class="site-header" id="site-header"></header>
@@ -58,14 +59,15 @@
       <div class="prompt-card__note">先把触发范围限定到仓库和 PR 活动,再把写入动作留给人工确认。</div>
     </div>
 
-    <h2 id="triage">Triage:自动化的收件箱</h2>
-    <p>自动化不是每次都应该打扰你。App 里通常会有类似 <strong>Triage</strong> 的待处理区:</p>
-    <ul>
-      <li>有发现的问题,放进 Triage 给你看。</li>
-      <li>没有发现的问题,可以自动归档。</li>
-      <li>你可以筛选未读、已读或历史运行记录。</li>
-    </ul>
-    <p>写自动化提示词时,一定说清楚“什么情况算有发现”。否则它可能每次都产出一篇没必要的报告。</p>
+    <h2 id="triage">Scheduled:查看自动化和运行结果</h2>
+    <p>现在从侧边栏的 <strong>Scheduled</strong> 进入,不用再找旧教程里的 Triage 名称。这里集中管理计划任务、状态和运行结果。</p>
+    <ol>
+      <li>打开 Scheduled,选择你要检查的自动化。</li>
+      <li>先看是否启用、下一次运行时间和时区,再打开最近一次运行。</li>
+      <li>看清结果是完成、失败,还是等你补充信息。没有通知不代表没有运行。</li>
+      <li>暂时不用先暂停;确定不需要时再删除。不要通过删除项目文件来停任务。</li>
+    </ol>
+    <p>提示词说清楚什么时候提醒你,例如“仅发现断链时通知,没有问题就简要记录结果”。CLI 没有 Scheduled 管理页面,可在 App 或网页端管理。<a href="https://learn.chatgpt.com/docs/automations">官方自动化说明</a></p>
 
     <h2 id="thread-vs-standalone">线程自动化和普通自动化怎么选</h2>
     <table>
@@ -83,7 +85,7 @@
         <span class="prompt-card__label">自动化示例</span>
         <button class="prompt-card__copy" type="button">复制</button>
       </div>
-      <div class="prompt-card__body">请帮我创建一个每周一上午 9 点运行的项目自动化:检查这个教程站有没有断链、缺失图片、HTML 结构错误。若没有问题就自动归档;若有问题,把清单放到 Triage,并说明优先级。</div>
+      <div class="prompt-card__body">请帮我创建一个每周一上午 9 点运行的项目自动化:检查这个教程站有没有断链、缺失图片、HTML 结构错误。若没有问题就自动归档;若有问题,在运行结果中列出清单,并说明优先级。</div>
       <div class="prompt-card__note">自动化提示词要写“什么时候报告”和“什么时候不用报告”,否则它容易每次都啰嗦。</div>
     </div>
 
@@ -108,7 +110,7 @@
 
 报告规则:
 - 如果没有问题,自动归档,不用打扰我。
-- 如果有问题,放到 Triage,按 P1/P2/P3 标优先级。
+- 如果有问题,在运行结果中列出清单,按 P1/P2/P3 标优先级。
 - 每个问题给出文件路径、现象、建议修复方式。
 - 不要自动提交或推送。</div>
       <div class="prompt-card__note">这类提示词能反复运行,不依赖“我们刚才聊过什么”。</div>
@@ -261,9 +263,9 @@
 
 <footer class="site-footer" id="site-footer"></footer>
 
-<script src="../assets/js/nav.js?v=20261029-october"></script>
+<script src="../assets/js/nav.js?v=20261201"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/toc.js"></script>
-<script src="../assets/js/code.js"></script>
+<script src="../assets/js/code.js?v=20261201"></script>
 </body>
 </html>

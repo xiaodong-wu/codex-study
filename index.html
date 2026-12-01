@@ -3,314 +3,105 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Codex 中文教程（神灯资讯） · 桌面端 App + CLI 双路线</title>
-<meta name="description" content="面向零编程基础读者的 Codex 中文教程（神灯资讯）。分为两条路线:更图形化的 Codex 桌面端 App 教程,以及用终端完成产品官网上线的 Codex CLI 教程。" />
-<meta property="og:title" content="Codex 中文教程（神灯资讯） · 桌面端 App + CLI 双路线" />
-<meta property="og:description" content="不会写代码,也可以用 Codex 把想法变成项目。先从桌面端 App 入门,再进阶到 CLI。" />
+<title>Codex 中文教程 · 从第一句话到第一个产品</title>
+<meta name="description" content="面向零编程基础的 Codex 中文教程。桌面端 App 与 CLI 两条学习路线,配有图文、提示词、插件指南和可搜索的问题解答。" />
+<meta property="og:title" content="Codex 中文教程" />
+<meta property="og:description" content="人人都能做出优秀产品。从第一句话开始,一步一步学会 Codex。" />
 <meta property="og:type" content="website" />
-<link rel="stylesheet" href="./assets/css/base.css" />
-<link rel="stylesheet" href="./assets/css/layout.css?v=20260731-voice-projects" />
-<link rel="stylesheet" href="./assets/css/components.css?v=20260623-figure-fit" />
-<link rel="stylesheet" href="./assets/css/prose.css" />
+<link rel="icon" href="./assets/img/brand/codex-app-logo.png" />
+<link rel="stylesheet" href="./assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="./assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="./assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="./assets/css/home.css?v=20261201" />
 </head>
-<body data-title="教程首页">
+<body class="home" data-title="教程首页">
+<a class="skip-link" href="#catalog">跳到课程目录</a>
 <header class="site-header" id="site-header"></header>
-
-<main>
-  <section class="hero">
-    <div class="hero__inner">
-      <div class="hero__copy">
-        <span class="hero__tag">面向零编程基础 · 桌面端 App + CLI 双路线 · 最新更新：2026-10-29</span>
-        <h1 class="hero__title">
-          用<em>说话</em>的方式指挥 Codex<br/>
-          人人都能做出优秀产品
-        </h1>
-        <p class="hero__sub">
-          这套教程现在分成两部分:一部分专门讲 <strong>ChatGPT 桌面端里的 Codex</strong>,适合完全没有编程基础的人先上手;另一部分讲 <strong>Codex CLI</strong>,带你从终端、文件、GitHub、Vercel 一路走到上线产品官网。
-        </p>
-      </div>
-      <div class="hero__side">
-        <div class="hero__cta">
-          <a class="btn btn--primary btn--lg" href="./app/00-overview.html">先学桌面端 App →</a>
-          <a class="btn btn--lg" href="./chapters/00-intro.html">进入 CLI 教程</a>
-        </div>
-        <div class="hero__meta">
-          <span><b>2</b>条学习路线</span>
-          <span><b>13</b>章 App 教程</span>
-          <span><b>12</b>章 CLI 教程</span>
-          <span><b>4</b>个附录</span>
-        </div>
-      </div>
+<aside class="sidebar home-sidebar" id="sidebar" aria-label="全部教程"></aside>
+<main class="home-main">
+  <section class="home-intro" aria-labelledby="home-title">
+    <div class="home-intro__copy">
+      <p class="eyebrow">面向零编程基础 · 桌面端 App + CLI 双路线</p>
+      <h1 id="home-title">Codex 中文教程<span>人人都能做出优秀产品</span></h1>
+      <p class="home-intro__lede">不用先成为程序员。把想法说清楚,让 Codex 动手,<br class="desktop-break" />再一起把结果检查好。从你的第一句话开始。</p>
+    </div>
+    <div class="edition">
+      <span class="edition__label">本次内容核对</span>
+      <time datetime="2026-12-01">2026.12.01</time>
+      <a href="./app/13-current-updates.html">11 月新功能与旧功能迁移</a>
+      <p>桌面端 26.1120 · CLI 0.172.0<br />核对日期不代表产品发布日期</p>
     </div>
   </section>
-
-  <div class="layout">
-    <aside class="sidebar" id="sidebar"></aside>
-
-    <article class="content prose">
-      <h2 id="choose-path">先选哪条路线</h2>
-      <p>如果你不确定,直接选左边。桌面端 App 更像一个可视化工作台,对新手更友好。CLI 更像一把轻巧的工具刀,适合你想理解底层流程时再学。</p>
-
-      <div class="course-paths">
-        <section class="path-card">
-          <div class="path-card__eyebrow">路线一 · 推荐先学</div>
-          <h3 class="path-card__title">Codex 桌面端 App 教程</h3>
-          <p class="path-card__body">从安装、登录、打开项目开始,讲清 Chat / Work / Codex、Review、浏览器标注、插件、GPT-6 Astra、多智能体、Remote、WebMCP、事件触发任务和安全边界。</p>
-          <ul class="path-card__list">
-            <li>适合完全没有编程基础的人</li>
-            <li>大量图文示意,先建立画面感</li>
-            <li>重点是“怎么用 App 安全地让 Codex 干活”</li>
-          </ul>
-          <div class="path-card__actions">
-            <a class="btn btn--primary" href="./app/00-overview.html">从 App A0 开始</a>
-            <a class="btn" href="./app/12-october-updates.html">看最新功能</a>
-          </div>
-        </section>
-
-        <section class="path-card">
-          <div class="path-card__eyebrow">路线二 · 进阶实战</div>
-          <h3 class="path-card__title">Codex CLI 教程</h3>
-          <p class="path-card__body">保留原来的终端路线:安装 Node.js 和 Codex CLI,学习口语化提示词,让 Codex 搭出产品官网,再用 GitHub + Vercel + 域名完成上线。</p>
-          <ul class="path-card__list">
-            <li>适合愿意接触终端的人</li>
-            <li>更接近开发者真实工作流</li>
-            <li>重点是“从 0 到 1 上线一个产品官网”</li>
-          </ul>
-          <div class="path-card__actions">
-            <a class="btn btn--primary" href="./chapters/00-intro.html">从 CLI 第 0 章开始</a>
-            <a class="btn" href="./chapters/02-setup.html">直接装工具</a>
-          </div>
-        </section>
-      </div>
-
-      <h2 id="visual-guide">桌面端 App 教程长什么样</h2>
-      <p>App 教程会尽量用“看图 + 口语解释 + 可复制提示词”的方式写。下面这张图就是你后面会反复看到的界面地图。</p>
-      <figure class="figure">
-        <div class="figure__img">
-          <img src="./assets/img/app/app-overview.svg" alt="Codex 桌面端 App 主要区域示意图" loading="lazy" decoding="async" />
-        </div>
-        <figcaption class="figure__cap"><b>图文说明:</b>先看懂界面,再学功能。按钮位置可能随版本变化,但概念不会轻易变。</figcaption>
-      </figure>
-
-      <h2 id="app-toc">桌面端 App 教程目录</h2>
-      <div class="chapter-grid">
-        <a class="chapter-card" href="./app/00-overview.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A0</div>
-          <div class="chapter-card__title">先看懂桌面端里的 Codex</div>
-          <p class="chapter-card__body">Chat、Work、Codex 是什么,适合谁,和 CLI 怎么选,以及功能地图。</p>
-        </a>
-        <a class="chapter-card" href="./app/01-start.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A1</div>
-          <div class="chapter-card__title">安装、登录和第一句话</div>
-          <p class="chapter-card__body">下载、登录、打开项目、选择 Local,发出第一条安全提示词。</p>
-        </a>
-        <a class="chapter-card" href="./app/02-threads-modes.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A2</div>
-          <div class="chapter-card__title">项目、线程和三种模式</div>
-          <p class="chapter-card__body">讲清多文件夹项目、Local、Worktree、Cloud、Goal、语音输入、弹出窗口和 IDE 同步。</p>
-        </a>
-        <a class="chapter-card" href="./app/03-review-terminal-git.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A3</div>
-          <div class="chapter-card__title">看改动、跑命令和保存</div>
-          <p class="chapter-card__body">Review 面板、Diff、行内评论、暂存、撤回、提交和内置终端。</p>
-        </a>
-        <a class="chapter-card" href="./app/04-browser-computer-use.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A4</div>
-          <div class="chapter-card__title">浏览器、标注和电脑操作</div>
-          <p class="chapter-card__body">内置浏览器、页面标注、多浏览器扩展、WebMCP、Computer Use、Appshots 和 Voice 屏幕上下文。</p>
-        </a>
-        <a class="chapter-card" href="./app/05-automations-skills.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A5</div>
-          <div class="chapter-card__title">自动化、技能和外部工具</div>
-          <p class="chapter-card__body">定时与事件触发任务、线程自动化、Worktree、技能、MCP、AGENTS.md 和 Memories。</p>
-        </a>
-        <a class="chapter-card" href="./app/06-settings-shortcuts.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A6</div>
-          <div class="chapter-card__title">设置、快捷键和安全边界</div>
-          <p class="chapter-card__body">Settings 全功能地图、快捷键、Slash 命令、权限、Windows 注意事项。</p>
-        </a>
-        <a class="chapter-card" href="./app/07-plugins.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A7</div>
-          <div class="chapter-card__title">插件功能全指南</div>
-          <p class="chapter-card__body">插件是什么、怎么安装、Apple Messages 等已知插件能做什么,以及 CLI 插件浏览器和授权边界。</p>
-        </a>
-        <a class="chapter-card" href="./app/08-work-agents.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A8</div>
-          <div class="chapter-card__title">Work、模型选择和多智能体</div>
-          <p class="chapter-card__body">分清 Chat、Work、Codex,学会选择 Astra / Sol / Terra / Luna,理解 Max、Ultra、子智能体、Goal 和可视化。</p>
-        </a>
-        <a class="chapter-card" href="./app/09-voice-projects.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A9</div>
-          <div class="chapter-card__title">语音、多文件夹项目和移动端</div>
-          <p class="chapter-card__body">用 Voice 启动和协调任务,分清主文件夹与辅助文件夹,并从手机继续查看 Codex 工作。</p>
-        </a>
-        <a class="chapter-card" href="./app/10-august-updates.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A10</div>
-          <div class="chapter-card__title">2026 年 8 月功能更新</div>
-          <p class="chapter-card__body">多浏览器扩展、WebMCP、事件触发任务、Apple Messages、线程分享，以及 CLI 0.149 新命令。</p>
-        </a>
-        <a class="chapter-card" href="./app/11-september-updates.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">App A11</div>
-          <div class="chapter-card__title">2026 年 9 月功能更新</div>
-          <p class="chapter-card__body">GPT-6.1 Sol、跨设备 Work、dots、云端环境、插件扩展、CLI 0.159.2 与旧模型迁移。</p>
-        </a>
-        <a class="chapter-card" href="./app/12-october-updates.html">
-          <span class="chapter-card__badge chapter-card__badge--full">最新</span>
-          <div class="chapter-card__num">App A12</div>
-          <div class="chapter-card__title">2026 年 10 月功能更新</div>
-          <p class="chapter-card__body">GPT-6.1 Terra、输入预测、Sol Ultrafast、CLI 0.165.0、手机后台命令与 Security 扫描。</p>
-        </a>
-      </div>
-
-      <h2 id="cli-toc">CLI 教程目录</h2>
-      <p class="muted small">CLI 正文章节和附录已经补齐为完整版本。你可以按顺序读,也可以直接跳到当前最需要的章节。</p>
-
-      <h3 id="cli-part-1">第一部分 · 入门起步</h3>
-      <div class="chapter-grid">
-        <a class="chapter-card" href="./chapters/00-intro.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 00 章</div>
-          <div class="chapter-card__title">写在前面</div>
-          <p class="chapter-card__body">教程定位、读者画像、关于网络环境的现实提醒。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/01-mindset.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 01 章</div>
-          <div class="chapter-card__title">心态准备</div>
-          <p class="chapter-card__body">为什么零基础也能造网页;口语化编程到底是什么。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/02-setup.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 02 章</div>
-          <div class="chapter-card__title">把工具装到电脑里</div>
-          <p class="chapter-card__body">从打开终端到 Codex 自我介绍,含 Windows / Mac 双路径与踩坑。</p>
-        </a>
-      </div>
-
-      <h3 id="cli-part-2">第二部分 · 学会跟 Codex 说话</h3>
-      <div class="chapter-grid">
-        <a class="chapter-card" href="./chapters/03-codex-basics.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 03 章</div>
-          <div class="chapter-card__title">Codex 用法手册</div>
-          <p class="chapter-card__body">审批模式、沙盒、看懂 diff、何时该重启会话。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/04-prompting.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 04 章</div>
-          <div class="chapter-card__title">口语化编程内功</div>
-          <p class="chapter-card__body">角色/目标/限制三句法、两轮节奏、找参考、识别反问。</p>
-        </a>
-      </div>
-
-      <h3 id="cli-part-3">第三部分 · 实战:做一个产品官网</h3>
-      <div class="chapter-grid">
-        <a class="chapter-card" href="./chapters/05-build-skeleton.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 05 章</div>
-          <div class="chapter-card__title">搭出官网骨架</div>
-          <p class="chapter-card__body">从一句话需求到五段式 index.html。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/06-build-design.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 06 章</div>
-          <div class="chapter-card__title">让它好看</div>
-          <p class="chapter-card__body">配色、字体、图片、移动端适配。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/07-debugging.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 07 章</div>
-          <div class="chapter-card__title">当事情出错时</div>
-          <p class="chapter-card__body">调试套路、Git 回退、Codex 绕圈子破局法。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/08-deploy.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 08 章</div>
-          <div class="chapter-card__title">上线:让世界看到你</div>
-          <p class="chapter-card__body">GitHub + Vercel 全流程,拿到公开链接。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/09-domain.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 09 章</div>
-          <div class="chapter-card__title">域名:给页面一个家</div>
-          <p class="chapter-card__body">买域名、配 DNS、绑定 Vercel、自动 HTTPS。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/10-operations.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 10 章</div>
-          <div class="chapter-card__title">上线之后</div>
-          <p class="chapter-card__body">访问统计、SEO 最小集、迭代流程。</p>
-        </a>
-        <a class="chapter-card" href="./chapters/11-next-steps.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">第 11 章</div>
-          <div class="chapter-card__title">进阶方向</div>
-          <p class="chapter-card__body">多页扩展、表单后端、Supabase、SaaS 起点。</p>
-        </a>
-      </div>
-
-      <h3 id="appendix">附录 · 持续可查的工具书</h3>
-      <div class="chapter-grid">
-        <a class="chapter-card" href="./appendix/a-prompt-library.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">附录 A</div>
-          <div class="chapter-card__title">口语化提示词模板库</div>
-          <p class="chapter-card__body">10 条可直接复制的核心模板。</p>
-        </a>
-        <a class="chapter-card" href="./appendix/b-glossary.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">附录 B</div>
-          <div class="chapter-card__title">术语小词典</div>
-          <p class="chapter-card__body">HTML、Git、DNS 等术语的生活类比。</p>
-        </a>
-        <a class="chapter-card" href="./appendix/c-cli-cheatsheet.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">附录 C</div>
-          <div class="chapter-card__title">命令速查表</div>
-          <p class="chapter-card__body">Codex CLI 常用命令一页纸版本。</p>
-        </a>
-        <a class="chapter-card" href="./appendix/d-pitfalls-index.html">
-          <span class="chapter-card__badge chapter-card__badge--full">完整</span>
-          <div class="chapter-card__num">附录 D</div>
-          <div class="chapter-card__title">常见踩坑全集</div>
-          <p class="chapter-card__body">按问题类型整理的踩坑索引。</p>
-        </a>
-      </div>
-
-      <hr/>
-
-      <h2 id="start">不知道从哪里开始?</h2>
-      <p>按这个顺序就行:先读 App A0-A3,你会知道怎么打开项目、怎么让 Codex 改东西、怎么检查改动。等你心里有底了,再进入 CLI 第 02、05、08、09 章,做一次完整上线闭环。</p>
-      <div class="hero__cta">
-        <a class="btn btn--primary btn--lg" href="./app/00-overview.html">从 App A0 开始 →</a>
-        <a class="btn btn--lg" href="./chapters/02-setup.html">直接进入 CLI 实战</a>
-      </div>
-    </article>
-
-    <aside class="toc">
-      <div class="toc__title">本页目录</div>
-      <ul class="toc__list" id="toc-list"></ul>
-    </aside>
-  </div>
+  <section class="route-grid" id="choose-path" aria-label="选择学习路线">
+    <div class="route route--app">
+      <span class="route__index">01 / 从这里开始</span>
+      <h2>桌面端 App</h2>
+      <p>打开项目、说出需求、看懂改动。<br />不熟悉终端,也能一步步做出东西。</p>
+      <a class="btn btn--primary" href="./app/00-overview.html">开始桌面端教程</a>
+      <span class="route__count">10 章基础与进阶</span>
+    </div>
+    <div class="route route--cli">
+      <span class="route__index">02 / 再往前一步</span>
+      <h2>命令行 CLI</h2>
+      <p>从第一条命令到产品官网上线。<br />学会终端、Git、部署,把流程掌握在自己手里。</p>
+      <a class="btn" href="./chapters/00-intro.html">开始 CLI 教程</a>
+      <span class="route__count">12 章实战路线</span>
+    </div>
+  </section>
+  <section class="catalog" id="catalog" aria-labelledby="catalog-title">
+    <div class="section-heading"><div><p class="eyebrow">按需查阅,也可以从头学</p><h2 id="catalog-title">你的学习目录</h2></div><a href="./appendix/d-pitfalls-index.html">遇到报错? 查解决办法</a></div>
+    <div class="catalog-tools">
+      <fieldset class="route-filter"><legend class="sr-only">筛选教程路线</legend><label><input type="radio" name="route" value="all" checked /><span>全部</span></label><label><input type="radio" name="route" value="app" /><span>桌面端</span></label><label><input type="radio" name="route" value="cli" /><span>CLI</span></label><label><input type="radio" name="route" value="reference" /><span>工具书</span></label></fieldset>
+      <div class="catalog-search"><img src="./assets/img/icons/search.svg" width="18" height="18" alt="" /><label class="sr-only" for="course-search">搜索教程目录</label><input id="course-search" type="search" placeholder="搜索章节、插件、部署…" autocomplete="off" /><button id="course-clear" type="button" aria-label="清空搜索" title="清空搜索" hidden><img src="./assets/img/icons/x.svg" width="18" height="18" alt="" /></button></div>
+    </div>
+    <p class="catalog-count" id="course-count" role="status" aria-live="polite">26 篇教程与工具书</p>
+    <div class="catalog-columns">
+      <section class="catalog-group" data-route="app" id="app-toc">
+        <h3>桌面端 App <span>10 章</span></h3>
+        <a class="lesson" href="./app/00-overview.html"><span class="lesson__num">A0</span><span><b>先看懂桌面端 Codex</b><small>Chat、Work、Codex 与功能地图</small></span></a>
+        <a class="lesson" href="./app/01-start.html"><span class="lesson__num">A1</span><span><b>安装、登录和第一句话</b><small>下载、账号、打开项目与安全起步</small></span></a>
+        <a class="lesson" href="./app/02-threads-modes.html"><span class="lesson__num">A2</span><span><b>项目、对话和三种模式</b><small>Local、Worktree、Cloud 与分叉</small></span></a>
+        <a class="lesson" href="./app/03-review-terminal-git.html"><span class="lesson__num">A3</span><span><b>看改动、跑命令和保存</b><small>Review、Diff、终端与 Git 提交</small></span></a>
+        <a class="lesson" href="./app/04-browser-computer-use.html"><span class="lesson__num">A4</span><span><b>浏览器、标注和电脑操作</b><small>页面注释、Computer Use 与安全边界</small></span></a>
+        <a class="lesson" href="./app/05-automations-skills.html"><span class="lesson__num">A5</span><span><b>自动化、技能和外部工具</b><small>Scheduled、Skills、MCP 与记忆</small></span></a>
+        <a class="lesson" href="./app/06-settings-shortcuts.html"><span class="lesson__num">A6</span><span><b>设置、快捷键和权限</b><small>输入预测、审批与 Windows 注意事项</small></span></a>
+        <a class="lesson" href="./app/07-plugins.html"><span class="lesson__num">A7</span><span><b>插件功能全指南</b><small>安装授权、已知插件用途与使用例子</small></span></a>
+        <a class="lesson" href="./app/08-work-agents.html"><span class="lesson__num">A8</span><span><b>模型选择和多智能体</b><small>GPT-6.2、速度档位、分工与文件预览</small></span></a>
+        <a class="lesson" href="./app/09-voice-projects.html"><span class="lesson__num">A9</span><span><b>语音、多文件夹和移动端</b><small>Voice、主文件夹、手机继续任务</small></span></a>
+      </section>
+      <section class="catalog-group" data-route="cli" id="cli-toc">
+        <h3>命令行 CLI <span>12 章</span></h3>
+        <a class="lesson" href="./chapters/00-intro.html"><span class="lesson__num">00</span><span><b>写在前面</b><small>这条路线适合谁,先准备什么</small></span></a>
+        <a class="lesson" href="./chapters/01-mindset.html"><span class="lesson__num">01</span><span><b>心态准备</b><small>不会写代码,怎样把需求说清楚</small></span></a>
+        <a class="lesson" href="./chapters/02-setup.html"><span class="lesson__num">02</span><span><b>把工具装到电脑里</b><small>Windows / Mac 安装与登录</small></span></a>
+        <a class="lesson" href="./chapters/03-codex-basics.html"><span class="lesson__num">03</span><span><b>Codex 用法手册</b><small>常用命令、工作区、审批与模型</small></span></a>
+        <a class="lesson" href="./chapters/04-prompting.html"><span class="lesson__num">04</span><span><b>口语化编程内功</b><small>角色、目标、限制与反馈</small></span></a>
+        <a class="lesson" href="./chapters/05-build-skeleton.html"><span class="lesson__num">05</span><span><b>搭出官网骨架</b><small>把需求变成第一个网页</small></span></a>
+        <a class="lesson" href="./chapters/06-build-design.html"><span class="lesson__num">06</span><span><b>让它好看</b><small>配色、字体、图片与手机适配</small></span></a>
+        <a class="lesson" href="./chapters/07-debugging.html"><span class="lesson__num">07</span><span><b>当事情出错时</b><small>看报错、做测试、用 Git 回退</small></span></a>
+        <a class="lesson" href="./chapters/08-deploy.html"><span class="lesson__num">08</span><span><b>上线,让世界看到你</b><small>GitHub 与 Vercel 部署实战</small></span></a>
+        <a class="lesson" href="./chapters/09-domain.html"><span class="lesson__num">09</span><span><b>给网页一个域名</b><small>DNS、域名绑定与 HTTPS</small></span></a>
+        <a class="lesson" href="./chapters/10-operations.html"><span class="lesson__num">10</span><span><b>上线之后</b><small>访问统计、SEO 与日常迭代</small></span></a>
+        <a class="lesson" href="./chapters/11-next-steps.html"><span class="lesson__num">11</span><span><b>下一步做什么</b><small>多页网站、表单、数据库与 SaaS</small></span></a>
+      </section>
+      <section class="catalog-group catalog-group--reference" data-route="reference" id="appendix">
+        <h3>随手查的工具书 <span>4 篇</span></h3>
+        <a class="lesson" href="./appendix/a-prompt-library.html"><span class="lesson__num">A</span><span><b>提示词模板库</b><small>把需求、检查和修复说清楚</small></span></a>
+        <a class="lesson" href="./appendix/b-glossary.html"><span class="lesson__num">B</span><span><b>术语小词典</b><small>听得懂的 HTML、Git、DNS</small></span></a>
+        <a class="lesson" href="./appendix/c-cli-cheatsheet.html"><span class="lesson__num">C</span><span><b>命令速查表</b><small>常用 CLI 命令与适用场景</small></span></a>
+        <a class="lesson" href="./appendix/d-pitfalls-index.html"><span class="lesson__num">D</span><span><b>常见踩坑全集</b><small>按问题或报错关键词查解决办法</small></span></a>
+      </section>
+    </div>
+    <div id="course-empty" class="catalog-empty" hidden><p>没有找到匹配的章节。</p><a href="./appendix/d-pitfalls-index.html">去常见踩坑中查找报错</a></div>
+  </section>
+  <section class="visual-guide" id="visual-guide" aria-labelledby="visual-title">
+    <div><p class="eyebrow">从看懂,到动手</p><h2 id="visual-title">说不清楚的地方,<br />直接标出来。</h2><p>网页里的一块标题、一个按钮,都可以成为对话的起点。看看实际标注截图,再跟着做一次。</p><a href="./app/04-browser-computer-use.html">学习浏览器标注</a><p class="small muted">2026 年 6 月操作截图。新版按钮位置可能不同,操作请以当前章节为准。</p></div>
+    <a href="./app/04-browser-computer-use.html"><img src="./assets/img/app/browser-annotation-comments.webp" alt="Codex 对话旁的浏览器中,选中标题并添加评论的真实操作截图" loading="lazy" decoding="async" /></a>
+  </section>
+  <section class="updates-band" aria-labelledby="updates-title"><div><p class="eyebrow">保持更新,不追着版本号跑</p><h2 id="updates-title">现在该怎么用</h2><p>现行教程使用当前操作。已退役入口不再作为学习步骤,旧文章单独归档。</p></div><div><a class="updates-band__latest" href="./app/13-current-updates.html">最新核对与功能迁移 · 12 月 1 日</a><details><summary>查看历史更新记录</summary><a href="./app/12-october-updates.html">2026 年 10 月</a><a href="./app/11-september-updates.html">2026 年 9 月</a><a href="./app/10-august-updates.html">2026 年 8 月</a></details></div></section>
 </main>
-
 <footer class="site-footer" id="site-footer"></footer>
-
-<script src="./assets/js/nav.js?v=20261029-october"></script>
-<script src="./assets/js/progress.js"></script>
-<script src="./assets/js/toc.js"></script>
-<script src="./assets/js/code.js"></script>
+<script src="./assets/js/nav.js?v=20261201"></script>
+<script src="./assets/js/home.js?v=20261201"></script>
 </body>
 </html>

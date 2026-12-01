@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>附录 C · Codex CLI 命令速查表 · Codex 中文教程（神灯资讯）</title>
 <meta name="description" content="Codex CLI 常用命令速查:安装、升级、登录、启动、执行、审批沙盒选项和卡住时可直接说的短句。" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/layout.css?v=20260731-voice-projects" />
-<link rel="stylesheet" href="../assets/css/components.css?v=20260623-figure-fit" />
-<link rel="stylesheet" href="../assets/css/prose.css" />
+<link rel="stylesheet" href="../assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/prose.css?v=20261201" />
+<link rel="icon" href="../assets/img/brand/codex-app-logo.png" />
 </head>
 <body data-title="附录 C · 命令速查表" data-chapter="appendix-c">
 <header class="site-header" id="site-header"></header>
@@ -17,7 +18,8 @@
   <aside class="sidebar" id="sidebar"></aside>
 
   <article class="content prose">
-    <span class="chapter-meta">附录 C · 最新补充 2026-10-29</span>
+    <p class="small muted">已移除命令不再列在速查表中。旧配置报错请看<a href="../app/13-current-updates.html#removed">迁移说明</a>。</p>
+    <span class="chapter-meta">附录 C · 最新补充 2026-12-01</span>
     <h1>Codex CLI 命令速查表</h1>
     <p class="chapter-lede">一页纸版本。下次卡住时打开这页,九成你要的命令都在这里。</p>
 
@@ -37,7 +39,7 @@
       <tbody>
         <tr><td><code>npm install -g @openai/codex</code></td><td>安装或重装 Codex CLI</td><td>第一次安装,或命令坏了想重装</td></tr>
         <tr><td><code>npm update -g @openai/codex</code></td><td>用 npm 升级全局安装包</td><td>你是通过 npm 安装的 Codex</td></tr>
-        <tr><td><code>npm install -g @openai/codex@0.165.0</code></td><td>安装本教程 2026-10-29 核对的稳定版</td><td>npm 安装用户使用;支持新模型目录和新操作,详见 <a href="../chapters/03-codex-basics.html#cli-0165">最新变化</a></td></tr>
+        <tr><td><code>npm install -g @openai/codex@0.172.0</code></td><td>安装本教程 2026-12-01 核对的稳定版</td><td>npm 安装用户使用;支持新模型目录和新操作,详见 <a href="../chapters/03-codex-basics.html#cli-current">最新变化</a></td></tr>
         <tr><td><code>codex update</code></td><td>检查并应用 Codex CLI 自更新</td><td>当前安装版本支持自更新时</td></tr>
         <tr><td><code>codex --version</code></td><td>查看当前版本号</td><td>确认装好了,或排查“是不是版本太旧”</td></tr>
         <tr><td><code>codex doctor</code></td><td>生成本地诊断报告</td><td>登录、网络/代理、终端防护软件、桌面端状态或更新连接不正常时</td></tr>
@@ -114,7 +116,8 @@
         <tr><td><code>/model</code></td><td>切换模型</td><td>任务变难或想省资源时</td></tr>
         <tr><td><code>/fast on</code> / <code>/fast off</code></td><td>打开或关闭 Fast mode</td><td>愿意多消耗额度来换取更快速度时</td></tr>
         <tr><td><code>/fast status</code></td><td>查看 Fast mode 状态</td><td>不确定当前是否处于加速模式时</td></tr>
-        <tr><td><code>/agent</code></td><td>查看或切换子智能体线程</td><td>并行任务运行时检查各自进度</td></tr>
+        <tr><td><code>/agents</code></td><td>打开任务总览</td><td>搜索与切换已有对话</td></tr>
+        <tr><td><code>/subagents</code></td><td>查看或切换子智能体线程</td><td>并行任务运行时检查各自进度</td></tr>
         <tr><td><code>/plan</code></td><td>进入计划模式</td><td>大任务先看方案,不急着改文件</td></tr>
         <tr><td><code>/goal</code></td><td>设置或查看长期目标</td><td>任务很长,怕中途跑偏时</td></tr>
         <tr><td><code>/compact</code></td><td>压缩长对话</td><td>聊很久后释放上下文空间</td></tr>
@@ -160,7 +163,6 @@
         <tr><td><code>codex features</code></td><td>查看和开关功能</td><td>某个功能没出现时先查它</td></tr>
         <tr><td><code>codex completion</code></td><td>生成 shell 自动补全脚本</td><td>让终端里敲命令更顺手</td></tr>
         <tr><td><code>codex mcp</code></td><td>管理 MCP server</td><td>连接外部工具、私有数据源、服务 API</td></tr>
-        <tr><td><code>codex mcp-server</code></td><td>0.154.0 已移除,不要再使用</td><td>需要嵌入 Codex 时改用 Codex App Server</td></tr>
         <tr><td><code>codex plugin</code></td><td>安装、列出、移除插件</td><td>给 Codex 扩能力包</td></tr>
       </tbody>
     </table>
@@ -184,7 +186,7 @@
       </span>
       <div class="chapter-summary__body">
         <strong>一句话记住</strong>
-        日常用 <code>codex</code>,自动化用 <code>codex exec</code>,排查用 <code>codex doctor</code>,看改动用 <code>/diff</code>,怕跑偏用 <code>/plan</code> 和 <code>/permissions</code>,并行任务用 <code>/agent</code> 查看。
+        日常用 <code>codex</code>,自动化用 <code>codex exec</code>,排查用 <code>codex doctor</code>,看改动用 <code>/diff</code>,怕跑偏用 <code>/plan</code> 和 <code>/permissions</code>,并行任务用 <code>/subagents</code> 查看。
       </div>
     </div>
 
@@ -208,9 +210,9 @@
 
 <footer class="site-footer" id="site-footer"></footer>
 
-<script src="../assets/js/nav.js?v=20261029-october"></script>
+<script src="../assets/js/nav.js?v=20261201"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/toc.js"></script>
-<script src="../assets/js/code.js"></script>
+<script src="../assets/js/code.js?v=20261201"></script>
 </body>
 </html>

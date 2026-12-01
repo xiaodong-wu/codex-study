@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>最新功能与旧入口迁移 · Codex 中文教程</title>
+<meta name="description" content="核对至 2026 年 12 月 1 日:Codex 桌面端新功能、GPT-6.2、CLI 0.172.0 与已移除功能的替代办法。" />
+<link rel="icon" href="../assets/img/brand/codex-app-logo.png" />
+<link rel="stylesheet" href="../assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/prose.css?v=20261201" />
+</head>
+<body data-title="最新功能与迁移" data-chapter="app-13-current-updates">
+<header class="site-header" id="site-header"></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"></aside>
+<article class="content prose">
+  <span class="chapter-meta">当前版本指南 · 核对日期 2026-12-01</span>
+  <h1>有了新功能,<br />先看哪些和你有关</h1>
+  <p class="chapter-lede">不用把更新日志从头背一遍。先看看你常做的事情有没有变得更方便,再按需要更新工具。旧功能找不到时,也别急着重装。</p>
+  <div class="chapter-summary"><div class="chapter-summary__body"><strong>本次核对范围</strong>官方最新记录:桌面端 26.1120（11 月 23 日）、CLI 0.172.0（11 月 24 日）、iOS 1.2026.314（11 月 18 日）。12 月 1 日是本教程的核对日期,不是这些版本的发布日期。功能仍受平台、套餐和工作区权限影响。<a href="https://learn.chatgpt.com/docs/changelog">官方更新记录</a></div></div>
+
+  <h2 id="desktop">桌面端:先检查这几处</h2>
+  <table><thead><tr><th>变化</th><th>怎么试一次</th></tr></thead><tbody>
+    <tr><td>CSV 表格预览</td><td>打开一份不含隐私的 CSV,先看表格;要检查原始内容时选 View source。</td></tr>
+    <tr><td>ZIP 内容浏览</td><td>打开压缩包先看目录和可预览文件,不用先全部解压。不要运行来源不明的文件。</td></tr>
+    <tr><td>本地对话分叉</td><td>从对话标题菜单分叉,保留原来的尝试。Git 项目还可选择新的 Worktree;操作前确认项目与目录。</td></tr>
+    <tr><td>中断后自动继续</td><td>同一账号下,最近 24 小时内活跃且仍处于中断状态的合资格本地对话可恢复。不是所有失败任务都会自动重跑。</td></tr>
+  </tbody></table>
+  <p>恢复后先问:“目前完成到哪一步? 有没有已经发送、提交或部署的操作?” 核实结果再追加任务,可以避免重复发布。依据:<a href="https://learn.chatgpt.com/docs/changelog">11 月桌面端记录</a>。</p>
+
+  <h2 id="models">模型和输入预测:换入口前先看权限</h2>
+  <p>日常写代码、整理资料先试 <strong>6.2 Sol</strong>;复杂跨工具工作再试 <strong>6.2 Astra</strong>。在模型选择器里选账号实际可用的选项,不必因为出现新模型就改掉所有旧任务。<a href="https://learn.chatgpt.com/docs/models">官方模型建议</a>与<a href="./08-work-agents.html#gpt-56">中文选择指南</a>。</p>
+  <p>Ultrafast 是速度选项,不是 Ultra 多智能体。6.2 Sol 的 Pro $200 支持与 6.2 Astra 的套餐范围不同;团队还可能需要管理员开放。先看<a href="./08-work-agents.html#speed-current">当前速度与用量说明</a>,不要继续照旧倍率估算。</p>
+  <p>输入预测已扩展到合资格的自助 Business 和 Enterprise,不再只有个人 Pro。按 Tab 接受建议后仍需自己检查、发送,偶尔没有建议是正常现象。完整开关与条件见<a href="./06-settings-shortcuts.html#composer-predictions">输入预测教程</a>及<a href="https://help.openai.com/en/articles/20001601-composer-predictions-in-codex">官方帮助</a>。</p>
+
+  <h2 id="cli">CLI:工作区不再只是实验入口</h2>
+  <p>0.171 起工作区界面默认启用,可以在对话旁查看文档、图片和子智能体记录。0.172 增加支持命令参数的 Tab 补全。斜杠命令写在 Codex 输入框里,不是系统终端。<a href="https://learn.chatgpt.com/docs/changelog">官方发布记录</a></p>
+  <ol>
+    <li>用原安装渠道更新,再运行 <code>codex --version</code>。不要把 App 版本号与 CLI 版本号混在一起。</li>
+    <li>进入会话后用 <code>/model</code> 看模型,<code>/agents</code> 管理对话,<code>/subagents</code> 查看当前任务的帮手。</li>
+    <li>需要恢复会话时先确认工作目录和权限。<code>codex exec resume</code> 会恢复已保存的相关设置,不是每次从空白权限开始。</li>
+    <li>首次调用 MCP 才启动服务可能是正常的延迟启动。先试一次只读调用,不要为了“让它启动”开放所有权限。</li>
+  </ol>
+  <p>完整操作见<a href="../chapters/03-codex-basics.html#cli-current">CLI 用法手册</a>、<a href="../appendix/c-cli-cheatsheet.html">命令速查表</a>。命令语义以<a href="https://learn.chatgpt.com/docs/cli/slash-commands">官方命令说明</a>为准。</p>
+
+  <h2 id="plugins-mobile">插件与手机端</h2>
+  <p>Plugins 可以按 OpenAI、工作区和 Personal 查找,已安装内容另有入口。标记 <strong>Desktop only</strong> 的插件不能因为手机上看得到就认定能在手机运行。新增的 <strong>SVG &amp; 3D Design</strong> 适合制作可编辑图标、插画与 3D 场景。详细示例见<a href="./07-plugins.html#svg-3d">插件指南</a>,范围以<a href="https://learn.chatgpt.com/docs/plugins">官方插件文档</a>为准。</p>
+  <p>iOS 的 Side chats 可在兼容的已配对电脑上保存,并从原任务再打开。项目选择器可以区分 Cloud 与配对电脑项目,选了电脑项目不等于把文件复制进手机。连接状态和电脑是否在线仍要确认。<a href="https://learn.chatgpt.com/docs/changelog">11 月移动端记录</a></p>
+
+  <h2 id="removed">旧功能清理与替代办法</h2>
+  <p>下面只用于排查旧教程,不再列进日常功能表。升级前备份配置,只处理对应项,不要整份删除。</p>
+  <table><thead><tr><th>旧入口或旧说法</th><th>现在怎么做</th></tr></thead><tbody>
+    <tr><td>GPT-5.3-Codex-Spark</td><td>已退役,不再寻找解锁入口。选择当前账号可用模型。</td></tr>
+    <tr><td>ChatGPT 登录的 GPT-5.4 / mini、GPT-5.5</td><td>已退役;检查模型默认值、脚本和定时任务。此次 ChatGPT 登录调整不能直接推导成 API 模型也下线。</td></tr>
+    <tr><td><code>codex mcp-server</code></td><td>已移除。嵌入集成查看 App Server;管理外部 MCP 仍用 <code>codex mcp</code>。</td></tr>
+    <tr><td><code>tui.prompt_suggestions</code>、旧捆绑 <code>plugin-creator</code></td><td>已移除,不必重装寻找。桌面端 Composer predictions 是另一项功能;做插件使用当前开发文档。</td></tr>
+    <tr><td><code>features.context_management.experimental_mode</code></td><td>不再提供启用教程。要保留任务进展,让 Codex 写进项目文档;不要把实验开关当记忆。</td></tr>
+    <tr><td><code>features.multi_agent</code></td><td>已弃用,相关配置迁移到 <code>agents.enabled</code>;先核对现有配置,不要盲目追加重复键。</td></tr>
+    <tr><td><code>code_mode_host_grpc</code></td><td>已弃用,新版自动使用 gRPC,无需再手动开启。</td></tr>
+    <tr><td>“去 Triage 查看自动化”</td><td>教程入口更新为 Scheduled,在那里管理任务与运行结果。</td></tr>
+  </tbody></table>
+  <p>依据:<a href="https://learn.chatgpt.com/docs/models#deprecated-codex-models">模型退役范围</a>、<a href="https://learn.chatgpt.com/docs/changelog">CLI 移除与弃用记录</a>、<a href="https://learn.chatgpt.com/docs/config-file/config-reference">当前配置参考</a>、<a href="https://learn.chatgpt.com/docs/automations">自动化入口</a>。</p>
+  <p>Computer History、浏览器操作、插件等仍有当前官方文档,不能只因某个账号没有入口就说已经下线。本教程保留它们,并说明平台与权限边界。</p>
+
+  <h2 id="checklist">更新之后,做一次小检查</h2>
+  <div class="prompt-card"><div class="prompt-card__head"><span class="prompt-card__label">升级后的只读检查</span><button class="prompt-card__copy" type="button">复制</button></div><div class="prompt-card__body">请先只读检查当前项目和可用工具,不要修改任何文件、发送消息或部署。
+告诉我当前工作目录、实际可用模型和工具,检查项目是否引用已退役模型或弃用配置。
+无法确认的地方请明确写出来。最后给我一份最小修改清单,等我确认后再动手。</div></div>
+  <p>有报错先用<a href="../appendix/d-pitfalls-index.html">常见踩坑搜索</a>。8–10 月文章留作历史查阅,不代表当时的套餐、版本和按钮位置今天仍然适用。</p>
+  <nav class="chapter-nav"><a class="chapter-nav__link" href="./00-overview.html"><div class="chapter-nav__dir">继续学习</div><div class="chapter-nav__title">桌面端功能地图</div></a><a class="chapter-nav__link" href="../appendix/d-pitfalls-index.html"><div class="chapter-nav__dir">解决问题</div><div class="chapter-nav__title">常见踩坑全集</div></a></nav>
+</article>
+<aside class="toc"><div class="toc__title">本页目录</div><ul class="toc__list" id="toc-list"></ul></aside>
+</div>
+<footer class="site-footer" id="site-footer"></footer>
+<script src="../assets/js/nav.js?v=20261201"></script><script src="../assets/js/progress.js"></script><script src="../assets/js/toc.js"></script><script src="../assets/js/code.js?v=20261201"></script>
+</body>
+</html>

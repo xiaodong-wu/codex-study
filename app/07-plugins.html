@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>App 第 07 章 · 插件功能全指南 · Codex 中文教程（神灯资讯）</title>
 <meta name="description" content="Codex 桌面端 App 插件功能介绍:插件是什么、怎么安装、怎么调用,以及 Codex Security、Sites、Gmail、Google Drive、Slack、Record & Replay 等已知插件和能力能做什么。" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/layout.css?v=20260731-voice-projects" />
-<link rel="stylesheet" href="../assets/css/components.css?v=20260623-figure-fit" />
-<link rel="stylesheet" href="../assets/css/prose.css" />
+<link rel="stylesheet" href="../assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/prose.css?v=20261201" />
+<link rel="icon" href="../assets/img/brand/codex-app-logo.png" />
 </head>
 <body data-title="App 第 07 章 · 插件功能全指南" data-chapter="app-07-plugins">
 <header class="site-header" id="site-header"></header>
@@ -34,7 +35,7 @@
       </div>
       <div>
         <div class="callout__title">本页更新时间</div>
-        <div class="callout__body">本页于 2026-10-29 更新 Security 0.1.32、深度扫描完成标准和企业 MCP 登录;插件清单与扩展说明上次整体核对于 9 月 30 日。没有一份对所有账号永远完整的固定名单,实际安装范围以 Plugins 页面和工作区策略为准。</div>
+        <div class="callout__body">2026-12-01 复核插件目录规则,新增 SVG &amp; 3D Design 使用例子;Security 独立版本记录仍为 0.1.32。插件清单按已知用途整理,不是对所有账号都完整、都可用的承诺。安装范围以实际目录与工作区权限为准。</div>
       </div>
     </div>
 
@@ -54,14 +55,15 @@
     <p>一句话:如果只是一次小事,直接发提示词就行;如果是常用流程、要连外部工具、要给团队复用,就优先考虑插件。</p>
 
     <h2 id="install-use">怎么安装和调用插件</h2>
+    <p>目录按 OpenAI、工作区和 Personal 分类,Installed 查看已安装内容。Desktop only 可在网页上发现,但必须在桌面 App 安装和使用,手机端不可用。私有插件的编辑入口在 Personal 的“由我创建”分类中,只有有权限的插件才可编辑。<a href="https://learn.chatgpt.com/docs/plugins">官方插件目录说明</a></p>
     <ol>
       <li>在 ChatGPT desktop app 里打开 <strong>Plugins</strong>,浏览或搜索插件。</li>
       <li>打开插件详情,选择 Add 或 Install。</li>
       <li>如果插件要连外部服务,按提示登录或授权。</li>
-      <li>安装后回到线程,直接描述你想要的结果;如果能力没有刷新,再新开一条线程。</li>
+      <li>安装后新开一条对话,直接描述你想要的结果,先试只读操作。</li>
       <li>想明确指定插件时，可以在输入框里点名它；不同版本可能显示为 <code>@插件名</code>、技能选择或工具提示。</li>
     </ol>
-    <p>CLI 用户可以先运行 <code>codex</code>,再输入 <code>/plugins</code> 打开插件浏览器,也可以用 <code>codex plugin</code> 从远程市场列出、安装或移除插件。CLI 0.154.0 起,当前会话通常会自动发现新工具并刷新 Skills 和 Hooks;旧版本或没有刷新时再新开会话。IDE 扩展目前不支持插件。</p>
+    <p>CLI 用户可以先运行 <code>codex</code>,再输入 <code>/plugins</code> 打开插件浏览器,也可以用 <code>codex plugin</code> 管理已配置市场里的插件。按当前官方文档,安装后新开会话使用附带的技能与工具,不要依赖旧会话一定刷新。IDE 扩展目前不支持插件。</p>
 
     <div class="prompt-card">
       <div class="prompt-card__head">
@@ -89,8 +91,14 @@
     </table>
     <p>这里列的是官方插件说明明确举例，或官方教程中有独立使用文档的能力，不代表你的账号里一定只会出现这些。插件目录会继续增加，名称和可用范围以 App 或 CLI 的实时目录为准。</p>
 
+    <h2 id="svg-3d">SVG &amp; 3D Design:把参考图变成可编辑素材</h2>
+    <p>适合想做 App 图标、网页矢量插画、动画或 3D 场景的人。它会引导模型先用图像参考确定方向,再制作可编辑的 SVG 或 3D 内容,不只是输出一张不能改的效果图。</p>
+    <ol><li>在 Plugins 搜索名称,有权限时安装。</li><li>说明素材放在哪里、尺寸、风格和交付格式,有参考图就一起提供。</li><li>先检查小尺寸是否清楚,再检查可编辑文件与实际网页效果。生成成功不代表已经适合生产使用。</li></ol>
+    <div class="prompt-card"><div class="prompt-card__head"><span class="prompt-card__label">图标制作示例</span><button class="prompt-card__copy" type="button">复制</button></div><div class="prompt-card__body">请用 SVG &amp; 3D Design 做一个学习笔记 App 的图标,同时考虑浅色和深色背景。先给我看方向,确认后再交付可编辑 SVG 和 PNG,并检查缩小到 32 像素时是否清楚。不要修改现有网站。</div></div>
+    <p>这是工作方式示例,不是效果保证。使用时仍会受模型、工具和额度限制。<a href="https://learn.chatgpt.com/guides/svg-3d-design">官方案例与插件入口</a></p>
+
     <h2 id="security-september-update"><span id="security-july-update"></span>Codex Security:不只找漏洞,也能检查修复</h2>
-    <p>10 月 29 日核对时,最新插件记录为 <strong>0.1.32</strong>,该条没有单列发布日期。它改进深度扫描报告收尾、大结果分页和可恢复解析错误的重试。它是代码安全检查工具,不是电脑杀毒软件;插件版本与安装包版本也可能不同。</p>
+    <p>12 月 1 日复核时,最新插件记录为 <strong>0.1.32</strong>,该条没有单列发布日期。它改进深度扫描报告收尾、大结果分页和可恢复解析错误的重试。它是代码安全检查工具,不是电脑杀毒软件;插件版本与安装包版本也可能不同。</p>
     <table>
       <thead><tr><th>更新</th><th>通俗理解</th><th>怎么用</th></tr></thead>
       <tbody>
@@ -206,13 +214,12 @@
         <tr><td>GPT-6.1 Sol / GPT-6 Luna</td><td>前者处理复杂和持续工作,后者处理目标清楚的重复活;以账号可用范围为准。</td><td>“先用默认模型做一小段,让我确认效果再继续。”</td></tr>
         <tr><td>Ultra / 子智能体</td><td>把可以拆开的任务分给多个帮手并行完成。</td><td>“请分成内容、链接、移动端三个子任务,全部完成后汇总。”</td></tr>
         <tr><td>Fast / Ultrafast</td><td>速度档位,不是插件。会多用额度,Ultrafast 还有套餐限制。</td><td>“先说明我能用哪一档及用量变化,暂时不要改设置。”</td></tr>
-        <tr><td>Codex-Spark（已停用）</td><td>研究预览于 2026-09-14 结束,不再作为可选能力。</td><td>改选当前账号支持的模型,不要寻找所谓“Spark 解锁插件”。</td></tr>
         <tr><td>Visualize</td><td>在 Chat 或 Work 里生成可互动的图表、地图、流程和模拟器。</td><td>“@Visualize 把这组数据做成可调参数的对比图。”</td></tr>
         <tr><td>Sites</td><td>直接让 Codex 保存和部署网站版本。</td><td>“请先保存一个可预览版本,我确认后再部署。”</td></tr>
         <tr><td>Computer History</td><td>把允许来源里的近期电脑活动整理成可查看、暂停和删除的时间线，替代早期 Chronicle 预览。</td><td>“开启前先列出允许的 App 和网站，敏感工作时提醒我暂停。”</td></tr>
         <tr><td>Codex Remote</td><td>从手机启动、指导、批准和审查电脑上运行的任务。</td><td>“手机只做查看和低风险批准，高风险操作等我回电脑。”</td></tr>
         <tr><td>通用插件目录</td><td>ChatGPT 和 Codex 共用公开插件目录，CLI 也能浏览市场来源。</td><td>“安装前先说明插件包含 Skills、连接器、MCP 还是 Hooks。”</td></tr>
-        <tr><td>插件即时刷新</td><td>CLI 0.154.0 起,当前会话可发现新插件工具,外部升级后也会刷新 Skills 和 Hooks。</td><td>“请列出刚安装插件新增了哪些工具和权限,先不要调用写入功能。”</td></tr>
+        <tr><td>安装后核对工具</td><td>新开会话检查技能与工具是否可用,不要把安装成功当作外部账号也已授权。</td><td>“请列出刚安装插件新增了哪些工具和权限,先不要调用写入功能。”</td></tr>
         <tr><td>MCP 重新登录提示</td><td>OAuth 刷新失败时会明确要求重新授权,失败的工具调用不会自动重跑。</td><td>“授权完成后先告诉我刚才的操作是否执行过,不要自动重试。”</td></tr>
         <tr><td>MCP Touch ID 验证</td><td>CLI 0.155 在受支持的 Mac 本地终端会话中加入身份验证,并非所有系统都支持。</td><td>先核对请求来自哪个服务、要做什么,再按系统提示验证;指纹验证不等于永久放开权限。</td></tr>
         <tr><td>导入其他 Agent</td><td>从 Claude Code、Claude Cowork 或 Cursor 带入支持的设置、插件和近期工作。</td><td>“导入后先只读审查 Hooks、MCP 和授权，不要直接启用。”</td></tr>
@@ -318,9 +325,9 @@
 
 <footer class="site-footer" id="site-footer"></footer>
 
-<script src="../assets/js/nav.js?v=20261029-october"></script>
+<script src="../assets/js/nav.js?v=20261201"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/toc.js"></script>
-<script src="../assets/js/code.js"></script>
+<script src="../assets/js/code.js?v=20261201"></script>
 </body>
 </html>

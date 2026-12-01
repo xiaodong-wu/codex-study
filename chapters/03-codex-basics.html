@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>第 03 章 · Codex 用法手册 · Codex 中文教程（神灯资讯）</title>
 <meta name="description" content="Codex CLI 基础用法:审批模式、沙盒、diff、GPT-6 Astra、多智能体、Worktree、插件、导入、会话导出与分叉,以及 AGENTS.md 长期规则。" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/layout.css?v=20260731-voice-projects" />
-<link rel="stylesheet" href="../assets/css/components.css?v=20260623-figure-fit" />
-<link rel="stylesheet" href="../assets/css/prose.css" />
+<link rel="stylesheet" href="../assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/prose.css?v=20261201" />
+<link rel="icon" href="../assets/img/brand/codex-app-logo.png" />
 </head>
 <body data-title="第 03 章 · Codex 用法手册" data-chapter="03-codex-basics">
 <header class="site-header" id="site-header"></header>
@@ -105,7 +106,7 @@
         <tr><td><code>/status</code></td><td>看会话状态</td><td>想知道当前目录、权限、模型、上下文时。</td></tr>
         <tr><td><code>/model</code></td><td>选择模型和推理强度</td><td>想换 GPT-6 Astra,或调整速度与思考深度时。</td></tr>
         <tr><td><code>/fast on</code></td><td>打开 Fast mode</td><td>确实赶时间,并愿意多消耗额度时。</td></tr>
-        <tr><td><code>/agent</code></td><td>查看和切换子智能体</td><td>让多个智能体并行工作后,想检查各自进度时。</td></tr>
+        <tr><td><code>/subagents</code></td><td>查看和切换子智能体</td><td>让多个智能体并行工作后,想检查各自进度时。</td></tr>
         <tr><td><code>/goal</code></td><td>设置持续目标</td><td>任务步骤多,需要持续推进到明确完成标准时。</td></tr>
         <tr><td><code>/export</code></td><td>导出完整会话</td><td>把对话复制到剪贴板或保存成 Markdown 文件时。</td></tr>
         <tr><td><code>/import</code></td><td>从其他 Agent 导入</td><td>想带入 Claude Code 或 Cursor 的支持设置与近期工作时。</td></tr>
@@ -119,18 +120,18 @@
     <p>不要一口气背所有命令。你真的会高频用到的,前期就是 <code>/plan</code>、<code>/diff</code>、<code>/review</code>、<code>/status</code>。多智能体和 Fast mode 等真正需要时再开。</p>
 
     <h2 id="models-agents">3.5 模型、Fast mode 和多智能体</h2>
-    <p>截至 2026 年 9 月 30 日,复杂任务可以先试账号可用的 GPT-6.1 Sol,最难的工作再考虑 Astra。清楚的提取、分类等重复活可用 GPT-6 Luna。先用 <code>/model</code> 看当前账号有哪些选项,不要照抄无权限的型号。启动时也可以指定:</p>
+    <p>截至 2026 年 12 月 1 日,日常工作可以先试账号可用的 GPT-6.2 Sol,复杂工作再考虑 GPT-6.2 Astra。清楚的提取、分类等重复活可用 GPT-6 Luna。先用 <code>/model</code> 看当前账号有哪些选项,不要照抄无权限的型号。启动时也可以指定:</p>
     <div class="code">
       <div class="code__bar">
         <span class="code__bar-lang">terminal</span>
         <button class="code__copy" type="button">复制</button>
       </div>
-<pre>codex --model gpt-6.1-sol</pre>
+<pre>codex --model gpt-6.2-sol</pre>
     </div>
     <ul>
-      <li><strong><code>/model</code>:</strong>在当前会话里切换模型和推理强度。新型号的套餐和灰度限制见 <a href="../app/11-september-updates.html#astra">最新模型说明</a>。</li>
+      <li><strong><code>/model</code>:</strong>在当前会话里切换模型和推理强度。新型号的套餐和灰度限制见 <a href="../app/08-work-agents.html#gpt-56">最新模型说明</a>。</li>
       <li><strong><code>/fast</code>:</strong>切换受支持模型的 Fast 模式,用更多额度换速度。额度倍率不是速度倍率;Astra Ultrafast 也不是 Ultra 多智能体,详见 <a href="https://learn.chatgpt.com/docs/agent-configuration/speed" target="_blank" rel="noopener">官方速度说明</a>。</li>
-      <li><strong><code>/agent</code>:</strong>查看并切换正在运行的子智能体线程。你也可以直接要求 Codex 停止或调整某个子智能体。</li>
+      <li><strong><code>/subagents</code>:</strong>查看并切换正在运行的子智能体线程。你也可以直接要求 Codex 停止或调整某个子智能体。</li>
     </ul>
     <div class="prompt-card">
       <div class="prompt-card__head">
@@ -148,87 +149,40 @@
       </div>
       <div>
         <div class="callout__title">GPT-5.4 已经不能再作为当前教程选项</div>
-        <div class="callout__body">从 2026 年 8 月 31 日起,ChatGPT 账号登录的 Codex 已停止提供 GPT-5.4 和 GPT-5.4 mini。当前官方建议在账号和客户端支持时分别换成 <code>gpt-6-sol</code> 和 <code>gpt-6-luna</code>。工作区默认值、自定义智能体和定时任务里写死的旧模型要一起检查,不要只改眼前这条会话。</div>
+        <div class="callout__body">从 2026 年 8 月 31 日起,ChatGPT 账号登录的 Codex 已停止提供 GPT-5.4 和 GPT-5.4 mini。请在当前模型列表里选择账号支持的替代项,例如 <code>gpt-6.2-sol</code> 或 <code>gpt-6-luna</code>。工作区默认值、自定义智能体和定时任务里写死的旧模型要一起检查,不要只改眼前这条会话。</div>
       </div>
     </div>
 
-    <h3 id="august-session-tools">2026 年 8-9 月新增的会话与 Agent 管理工具</h3>
-    <p>下面覆盖会话导出、任务 dashboard、消息队列、Worktree 和插件刷新等能力。安装示例于 2026-10-29 更新到 10 月 27 日发布的 0.165.0。npm 用户先升级并确认版本;用其他渠道安装的,沿用原渠道更新,不要混装:</p>
-    <div class="code">
-      <div class="code__bar">
-        <span class="code__bar-lang">terminal</span>
-        <button class="code__copy" type="button">复制</button>
-      </div>
-<pre>npm install -g @openai/codex@0.165.0
-codex --version</pre>
-    </div>
-    <table>
-      <thead><tr><th>功能</th><th>怎么操作</th><th>为什么有用</th></tr></thead>
-      <tbody>
-        <tr><td>导出</td><td>在 TUI 输入 <code>/export</code></td><td>把完整对话复制出去或保存成 Markdown，方便交接和复盘。</td></tr>
-        <tr><td>分叉</td><td>使用 <code>codex exec fork</code>；先运行 <code>codex exec fork --help</code> 查看当前版本参数</td><td>保留原会话，同时尝试另一条实现路线。</td></tr>
-        <tr><td>归档 / 恢复</td><td>在 TUI 的 Resume 会话选择器里操作</td><td>把暂时不用的会话收起来，需要时再恢复。</td></tr>
-        <tr><td>Agents dashboard</td><td>运行 <code>codex agents</code></td><td>搜索、启动、打开、重命名或停止本地和远程任务。</td></tr>
-        <tr><td>消息队列</td><td>运行 <code>codex queue</code></td><td>给已经存在的会话排入下一条消息,不用先打开它。</td></tr>
-        <tr><td>工作目录</td><td>在 TUI 使用 <code>/cd</code>、<code>/pwd</code> 或 <code>/cwd</code></td><td>查看或切换当前工作文件夹,减少改错项目。</td></tr>
-        <tr><td>增强诊断</td><td>运行 <code>codex doctor</code></td><td>排查终端防护软件、网络/代理、桌面端状态和更新连接。</td></tr>
-        <tr><td>Worktree</td><td>启动时用 <code>--worktree</code>,或在 TUI 输入 <code>/worktree</code></td><td>为新任务或分叉任务创建隔离的 Git 工作目录;0.156 起默认开启支持。</td></tr>
-        <tr><td>运行中提问</td><td>在问题卡片选择建议答案,或输入自己的回答</td><td>Codex 继续工作的同时回答澄清问题,不丢掉主输入框草稿。</td></tr>
-        <tr><td>插件</td><td>输入 <code>/plugins</code> 安装,或使用 <code>codex plugin</code></td><td>0.154.0 起当前会话通常会刷新插件工具、Skills 和 Hooks。</td></tr>
-        <tr><td>增强复制</td><td>使用 <code>/copy</code></td><td>复制回复、状态输出或单项会话信息,粘贴到富文本软件时保留更多格式。</td></tr>
-        <tr><td>导入</td><td>在空闲的本地会话输入 <code>/import</code></td><td>从 Claude Code 或 Cursor 导入最多 30 天内的 50 条近期聊天及支持设置。</td></tr>
-      </tbody>
-    </table>
-    <p><code>/import</code> 在任务正在运行、远程会话或连接本地 app-server daemon 时不可用。0.147 还加入 <code>--approve-for-me</code> 自动审查审批;它会改变批准流程,新手先保持默认审批,熟悉风险后再考虑。旧的 <code>codex mcp-server</code> 已在 0.154.0 移除,嵌入式集成改用 Codex App Server;日常管理 MCP 连接仍使用 <code>codex mcp</code>。</p>
+    <h3 id="cli-current"><span id="august-session-tools"></span>当前工作区与会话管理</h3>
+    <p>本节于 2026-12-01 核对到 CLI 0.172.0。npm 安装的用户可以用下面的命令;其他安装渠道沿用原渠道更新,不要混装。</p>
+    <div class="code"><div class="code__bar"><span class="code__bar-lang">terminal</span><button class="code__copy" type="button">复制</button></div><pre>npm install -g @openai/codex@0.172.0
+codex --version</pre></div>
+    <p>0.171 起工作区界面默认开启,能在对话旁查看文档、图片和子智能体记录,不必再找旧的实验开关。它仍是终端界面,不等于完整桌面文件编辑器。<a href="https://learn.chatgpt.com/docs/changelog">官方版本记录</a></p>
+    <table><thead><tr><th>想做什么</th><th>入口</th><th>注意</th></tr></thead><tbody>
+      <tr><td>找已有任务</td><td><code>/agents</code> 或终端里的 <code>codex agents</code></td><td>按名称、提示词或工作目录搜索,打开前核对归属。</td></tr>
+      <tr><td>看子智能体</td><td><code>/subagents</code></td><td>这是当前任务的帮手,不是再创建一个独立项目。</td></tr>
+      <tr><td>保存对话</td><td><code>/export</code></td><td>导出 Markdown 或复制;分享前检查隐私。</td></tr>
+      <tr><td>暂时收起任务</td><td><code>/archive</code></td><td>归档和永久删除不同;运行中任务先确认影响。</td></tr>
+      <tr><td>核对工作目录</td><td><code>/pwd</code>、<code>/cd</code></td><td>先确认目录,再让它改文件。</td></tr>
+      <tr><td>隔离一次尝试</td><td><code>/worktree</code></td><td>需要 Git 项目;完成后仍要检查与合并改动。</td></tr>
+      <tr><td>安装插件</td><td><code>/plugins</code></td><td>按权限授权外部服务,先试只读操作。</td></tr>
+      <tr><td>管理远程控制</td><td><code>/rc</code> 或 <code>/remote</code></td><td>配对码只给自己的设备,不要放进截图或公开记录。</td></tr>
+    </tbody></table>
+    <p>恢复任务时先核对保存的目录与权限。新版 <code>codex exec resume</code> 会恢复原设置,除非明确覆盖。对不信任的项目,不要为了让 MCP 启动就随手加 <code>--trust</code>;先检查项目配置的服务与命令。</p>
 
-    <h3 id="cli-0165">10 月下旬:设置、常用提示词和临时插话</h3>
-    <p>下面的斜杠命令写在 <strong>Codex 会话输入框</strong>,不是普通终端。先升级到上方已核对的版本,再做一次不修改文件的小练习。</p>
+    <h3 id="cli-0165"><span id="cli-0159"></span>设置、常用提示词与运行中插话</h3>
     <ol>
-      <li>输入 <code>/config</code>,搜索一个你想查看的设置。只看当前值也可以;真要修改时,留意立即生效还是需要重启。</li>
-      <li>输入 <code>/presets</code>,按菜单把“只读检查当前项目,列出三个优先问题,不要改文件”存进一个空编号。它有 10 个位置,以后可从菜单调用;避免保存密钥和未经确认的发布命令。</li>
-      <li>输入 <code>/keymap</code> 看键位。默认按 <kbd>Ctrl</kbd>+<kbd>X</kbd> 会进入操作菜单,选择或取消即可。</li>
-      <li>做一条只读检查时补一句“先只检查首页”。0.163 起运行中追问会立即调整当前方向;要彻底停下则用中断,再核对已经做过的事。</li>
+      <li>用 <code>/config</code> 查看设置,<code>/keymap</code> 查看实际键位。</li>
+      <li>用 <code>/presets</code> 保存常用提示词,不保存密钥或未经确认的发布命令。</li>
+      <li>运行中追加“先只检查首页”可以调整方向;要停止则用中断。停止不会撤销已经发生的发送、写入或部署。</li>
+      <li>输入框的撤销重做只影响文字编辑,不等于撤回项目文件。文件改动要去看 Diff 和 Git 状态。</li>
     </ol>
-    <p>语音中 <kbd>F9</kbd> 是静音麦克风,<kbd>F8</kbd> 是切换语音会话,不是同一个动作。0.164 的全屏图片查看需要终端支持 Kitty 或 Sixel,看不到图片时先换成文件查看器,不要为此扩大权限。</p>
-    <p>0.165 把 Terra 加进模型目录,支持时可以用 <code>/model</code> 选择。会话选择器也增加仓库筛选,多个项目名字相似时先核对目录。<code>/daemon</code> 可以重启受管理的后台服务,但可能打断活动任务,别把它当普通刷新按钮。来源:<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">0.163–0.165 记录</a>;进阶提供商和 Daybreak 条件见 <a href="../app/12-october-updates.html#advanced">A12</a>。</p>
+    <p>旧的追问建议设置与捆绑插件创建技能已不再列为操作步骤。迁移说明集中在<a href="../app/13-current-updates.html#removed">旧功能清理表</a>。</p>
 
-    <h3 id="cli-0161">10 月新增:会话内登录 MCP,选对语音设备</h3>
-    <p><strong>工具提示未登录:</strong>在 Codex 输入框用 <code>/mcp</code> 找到已配置的服务,再输入 <code>/mcp login &lt;name&gt;</code>,把 name 换成实际服务名。跟着授权提示完成登录,回来先试读取。不是在普通终端里直接运行斜杠命令,也不是用它安装插件。见 <a href="../app/07-plugins.html#mcp-session-login">MCP 登录步骤</a>。</p>
-    <p><strong>听不到、说了没反应:</strong>打开 <code>/voice settings</code>,分别检查麦克风、扬声器和麦克风输入通道。0.161.0 支持把这些选择保存在本机,外接声卡或换耳机后尤其值得检查。收音设备与回答的声音是两回事。</p>
-    <ol>
-      <li>先确认终端有系统麦克风权限,再选择实际连接的设备。</li>
-      <li>按 F8 开始短测试,说“只复述我刚才说的话,不要运行命令”。</li>
-      <li>确认输入和播放都正常后,再用语音交代任务。别通过放开文件权限来解决收音问题。</li>
-    </ol>
-    <p>0.160 / 0.161 还改善了断线后的消息队列和历史恢复。重新连接后先看任务有没有完成,再决定重发,尤其是提交、发信和部署。更多版本边界、Daybreak 与恢复步骤见 <a href="../app/12-october-updates.html">10 月更新专章</a>。依据:<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">官方发布记录</a>。</p>
-
-    <h3 id="cli-0159">0.158 / 0.159:复制、插话和升级后的小变化</h3>
-    <table>
-      <thead><tr><th>变化</th><th>你怎么用</th><th>别误会</th></tr></thead>
-      <tbody>
-        <tr><td>复制保留格式</td><td>在终端会话中选择一段含列表或表格的回复,粘贴到文档里检查。</td><td>复制和右键行为仍取决于终端设置,重要内容贴完再核对。</td></tr>
-        <tr><td>早期 instant_interrupt</td><td>0.159 时需要主动启用;0.163 起运行中追问已支持直接调整当前方向。</td><td>旧开关说明不要当最新操作;插话或中断都不保证撤销已发生的写入。</td></tr>
-        <tr><td>警告查看器</td><td>看完关闭会移除已查看的警告;想保留某条时按 <kbd>k</kbd>。</td><td>收起警告不等于问题已经修好。</td></tr>
-        <tr><td>输入和登录更稳</td><td>新空会话切换任务时保留草稿;登录时也可以复制登录链接。</td><td>授权要在自己的浏览器完成,不要把验证码或凭据发给别人。</td></tr>
-        <tr><td>Windows 闪窗修复</td><td>0.159.2 改善后台命令启动时弹出控制台窗口的问题。</td><td>仍有闪窗先确认实际运行版本,不要直接关闭系统安全功能。</td></tr>
-      </tbody>
-    </table>
-    <p>0.158 还支持明确要求图片使用透明背景,并改进部分 MCP OAuth 连接。配置这类连接前先看服务商要求,不要把 client secret 放进公开教程、聊天截图或 Git 仓库。</p>
-    <p><strong>两个旧入口已移除:</strong>自动追问建议及 <code>tui.prompt_suggestions</code> 设置,还有随 CLI 打包的 <code>plugin-creator</code> 技能。看不到它们不是安装损坏。要做插件,使用当前 <a href="https://developers.openai.com/plugins/build/extensions" target="_blank" rel="noopener">插件开发文档</a>,不必反复重装找旧技能。版本依据:<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">0.158 / 0.159 更新记录</a>。</p>
-
-    <h3 id="september-cli">语音已默认开启支持,不必照旧教程找实验开关</h3>
-    <p><strong>0.156 起语音会话默认开启支持</strong>,不再沿用 0.155 的实验开关步骤。在支持的终端会话按 <kbd>F8</kbd> 切换语音,用 <code>/voice settings</code> 选择声音。功能默认支持不等于麦克风已经获得系统授权。</p>
-    <ol>
-      <li>先用 <code>codex --version</code> 确认运行的是更新后的版本。</li>
-      <li>检查终端的系统麦克风权限;F8 被系统占用时,检查功能键设置或使用会话里的语音入口。</li>
-      <li>试一句“只读介绍这个项目,不要改文件”,再核对转写和结果。</li>
-      <li>涉及删除、发送或上线时,仍检查具体操作和审批内容。</li>
-    </ol>
-    <p>同一轮也加入了 <code>/tui</code> 全屏界面选择、<code>/usage</code> 用量面板和 <code>/daemon</code> 后台服务管理。先用 <code>/usage daily</code> 只查看一天的用量,不必领取或消耗任何重置。纯 App 用户不用为这些终端功能额外安装 CLI。依据:<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">0.156 发布记录</a>、<a href="https://learn.chatgpt.com/docs/cli/slash-commands" target="_blank" rel="noopener">CLI 用量命令</a>。</p>
-    <p><code>codex agents</code> 的任务总览增加了隐藏、归档、删除和 Worktree 归属信息。整理列表先用隐藏或归档;删除托管 Worktree 前看清路径和归属,确认改动已保存。支持的 Mac 本地终端会话还可对 MCP 请求做 Touch ID 验证,它和服务登录、工具写入审批不是一回事。</p>
-    <p>0.155.1 修复的是<strong>推理摘要</strong>默认设置,不是“让模型不思考”。遇到服务商不支持摘要的报错,先升级;你手动设置过的摘要选项仍会保留,因此也要检查配置。<a href="https://learn.chatgpt.com/docs/changelog" target="_blank" rel="noopener">官方 0.155.0 / 0.155.1 记录</a></p>
-    <p>进阶用户若使用后台 app-server daemon,可先看 <code>codex app-server daemon update --help</code>,再决定是否更新。普通 CLI 用户无需为语音单独配置后台服务。切换账号后,旧身份的远程会话和缓存会失效,应按新账号重新核对连接。</p>
-    <p>模型也要一并检查:Spark 已在 9 月 14 日停用;ChatGPT 登录的 GPT-5.5 退役也已生效,API Key 登录不受此次调整影响。按 <a href="../app/08-work-agents.html#model-migration">模型迁移清单</a> 检查默认值、任务与脚本。</p>
+    <h3 id="cli-0161"><span id="september-cli"></span>MCP 登录与语音设备</h3>
+    <p>在 Codex 输入框用 <code>/mcp</code> 查服务,再输入 <code>/mcp login &lt;name&gt;</code>,把 name 换成实际名称。0.172 可对支持的参数按 Tab 补全。部分可选 stdio 服务有缓存时会等首次调用才启动,没有立即启动不一定是故障。</p>
+    <p>语音用 <code>/voice settings</code> 检查麦克风和扬声器,支持的终端中 F8 切换语音,F9 静音。不要照旧教程找实验开关,也不要通过扩大文件权限解决收音问题。</p>
+    <p>先试一句“只复述我刚才的话,不要运行命令”。断线后回原任务检查结果,不要直接重复提交。命令与具体键位见<a href="https://learn.chatgpt.com/docs/cli/slash-commands">官方命令表</a>,版本变化见<a href="../app/13-current-updates.html#cli">最新核对</a>。</p>
 
     <h2 id="session-length">3.6 一次会话的健康长度</h2>
     <p>Codex 的会话越聊越长,上下文会越来越复杂。长到一定程度,它可能开始变得迟钝或跑偏。</p>
@@ -357,9 +311,9 @@ codex --version</pre>
 
 <footer class="site-footer" id="site-footer"></footer>
 
-<script src="../assets/js/nav.js?v=20261029-october"></script>
+<script src="../assets/js/nav.js?v=20261201"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/toc.js"></script>
-<script src="../assets/js/code.js"></script>
+<script src="../assets/js/code.js?v=20261201"></script>
 </body>
 </html>

@@ -23,27 +23,40 @@
   }
 
   function bind(btn, getText) {
+    let timer;
+    btn.setAttribute('aria-label', '复制');
+    btn.title = '复制';
     btn.addEventListener('click', () => {
-      const text = getText();
-      copyText(text).then(() => {
-        const orig = btn.textContent;
+      if (btn.disabled) return;
+      clearTimeout(timer);
+      btn.disabled = true;
+      copyText(getText()).then(() => {
         btn.classList.add('is-done');
-        btn.textContent = '已复制';
-        setTimeout(() => {
-          btn.classList.remove('is-done');
-          btn.textContent = orig;
-        }, 1600);
+        announce('已复制');
       }).catch(() => {
-        const orig = btn.textContent;
-        btn.textContent = '复制失败';
-        setTimeout(() => {
-          btn.textContent = orig;
-        }, 1600);
-      });
+        btn.classList.remove('is-done');
+        announce('复制失败,请手动选择文本复制');
+      }).finally(() => { btn.disabled = false; });
+      function announce(message) {
+        btn.setAttribute('aria-label', message);
+        btn.title = message;
+        document.getElementById('copy-status').textContent = message;
+        timer = setTimeout(() => {
+          btn.classList.remove('is-done');
+          btn.setAttribute('aria-label', '复制');
+          btn.title = '复制';
+          document.getElementById('copy-status').textContent = '';
+        }, 1800);
+      }
     });
   }
 
   function init() {
+    const status = document.createElement('span');
+    status.id = 'copy-status';
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    document.body.appendChild(status);
     document.querySelectorAll('.code').forEach(block => {
       const btn = block.querySelector('.code__copy');
       const pre = block.querySelector('pre');

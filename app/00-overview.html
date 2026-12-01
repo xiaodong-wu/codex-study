@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>App 第 00 章 · 先看懂桌面端里的 Codex · Codex 中文教程（神灯资讯）</title>
 <meta name="description" content="面向零编程基础读者的 ChatGPT 桌面端与 Codex 入门:先看懂 Chat、Work、Codex 的区别,以及桌面端和 CLI 怎么选。" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/layout.css?v=20260731-voice-projects" />
-<link rel="stylesheet" href="../assets/css/components.css?v=20260623-figure-fit" />
-<link rel="stylesheet" href="../assets/css/prose.css" />
+<link rel="stylesheet" href="../assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/prose.css?v=20261201" />
+<link rel="icon" href="../assets/img/brand/codex-app-logo.png" />
 </head>
 <body data-title="App 第 00 章 · 先看懂桌面端里的 Codex" data-chapter="app-00-overview">
 <header class="site-header" id="site-header"></header>
@@ -34,7 +35,7 @@
       </div>
       <div>
         <div class="callout__title">内容依据</div>
-        <div class="callout__body">最新核对于 2026 年 10 月 29 日,带日期的产品日志查到 10 月 27 日。Terra、输入预测、CLI 0.165.0、手机后台命令和 Security 0.1.32 见 <a href="./12-october-updates.html">A12</a>;9 月历史保留在 <a href="./11-september-updates.html">A11</a>。各章会标清适用端与账号条件,升级 CLI 不等于升级桌面 App。</div>
+        <div class="callout__body">最新核对于 2026 年 12 月 1 日。桌面端发布记录查到 11 月 23 日的 26.1120,CLI 查到 11 月 24 日的 0.172.0。<a href="./13-current-updates.html">最新功能与迁移说明</a>包括 6.2 模型、CSV / ZIP 预览、对话恢复和新版 CLI 工作区。各端分别更新,账号没有某个入口不一定是故障。</div>
       </div>
     </div>
 
@@ -139,7 +140,7 @@
       </div>
       <div class="feature-card">
         <h3 class="feature-card__title">GPT-6 Astra 与多智能体</h3>
-        <p class="feature-card__body">先从默认模型开始,复杂持续工作可试 6.1 Sol,最难的任务用 Astra,规则清楚的重复活用 Luna;可拆分的工作再考虑子智能体。</p>
+        <p class="feature-card__body">先从默认模型开始,日常工作可试 6.2 Sol,复杂任务用 6.2 Astra,规则清楚的重复活用 Luna;可拆分的工作再考虑子智能体。</p>
       </div>
       <div class="feature-card">
         <h3 class="feature-card__title">ChatGPT Voice</h3>
@@ -162,7 +163,7 @@
       <tbody>
         <tr><td>Chat / Work / Codex</td><td>快速问答、交付成品、处理项目三种入口</td><td>“我想拿到一份可用成品,这次该选 Work 还是 Codex?”</td></tr>
         <tr><td>GPT-6 Astra</td><td>目前能力最强,适合代码、App、研究和电脑操作串在一起的复杂工作</td><td>“这是跨网页、项目和文档的复杂任务,适合用 Astra 吗?”</td></tr>
-        <tr><td>GPT-6.1 Sol / GPT-6 Luna</td><td>按复杂程度与重复程度选模型,先确认账号是否可用</td><td>“先用当前默认模型做一个小样,我确认后再继续。”</td></tr>
+        <tr><td>GPT-6.2 Astra / Sol / GPT-6 Luna</td><td>按复杂程度与重复程度选模型,先确认账号是否可用</td><td>“先用当前默认模型做一个小样,我确认后再继续。”</td></tr>
         <tr><td>Ultra / 子智能体</td><td>把可拆分的大任务交给多个帮手并行处理</td><td>“请分成内容、链接、移动端三个子任务,全部完成后再汇总。”</td></tr>
         <tr><td>Worktree</td><td>给 Codex 一份隔离副本,让它大胆试</td><td>“请用 Worktree 试一个新版,先别影响当前文件。”</td></tr>
         <tr><td>线程自动化</td><td>让同一条对话过一会儿自己醒来继续检查</td><td>“每 10 分钟看看部署是否完成,有结果再提醒我。”</td></tr>
@@ -197,7 +198,7 @@
     <p>自动化、MCP、Chrome、Computer Use、图片生成这些很强,但可以后面再用。你先把“打开项目 → 发指令 → 看改动 → 验收”这条主线跑顺。</p>
 
     <h2 id="how-to-read">这套 App 教程怎么读</h2>
-    <p>如果你是零基础,按 A0 到 A11 顺序读。每章只记一个核心动作:</p>
+    <p>如果你是零基础,按 A0 到 A9 顺序读。每章只记一个核心动作:</p>
     <ol>
       <li>A1: 把 App 装好,打开一个项目,发出第一句话。</li>
       <li>A2: 分清项目、线程和三种模式。</li>
@@ -208,9 +209,7 @@
       <li>A7: 认识插件、常见连接器、安装方式和授权边界。</li>
       <li>A8: 分清 Chat、Work、Codex,学会选择 Astra / GPT-5.6 和使用多智能体。</li>
       <li>A9: 用语音协调任务,管理多文件夹项目,并从手机继续查看进度。</li>
-      <li>A10: 看懂 Computer History、导入、Linux 桌面端、Remote 和 CLI 最新会话功能。</li>
-      <li>A11: 看懂 6.1 Sol、跨设备 Work、dots、云端环境、插件扩展、CLI 0.159.2 和模型迁移。</li>
-      <li>A12: 跟进 Terra、输入预测、CLI 0.165.0、手机后台命令、Security 扫描和模型迁移。</li>
+      <li>新功能与旧入口迁移:读<a href="./13-current-updates.html">最新更新说明</a>。8–10 月文章已归入历史记录,不作为当前操作步骤。</li>
     </ol>
 
     <div class="prompt-card">
@@ -269,9 +268,9 @@
 
 <footer class="site-footer" id="site-footer"></footer>
 
-<script src="../assets/js/nav.js?v=20261029-october"></script>
+<script src="../assets/js/nav.js?v=20261201"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/toc.js"></script>
-<script src="../assets/js/code.js"></script>
+<script src="../assets/js/code.js?v=20261201"></script>
 </body>
 </html>

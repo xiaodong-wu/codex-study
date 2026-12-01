@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>App 第 02 章 · 项目、线程和三种模式 · Codex 中文教程（神灯资讯）</title>
 <meta name="description" content="用通俗语言解释 Codex App 里的项目、线程、多文件夹项目、Local、Worktree、Cloud、Goal、语音输入、弹出窗口和 IDE 同步。" />
-<link rel="stylesheet" href="../assets/css/base.css" />
-<link rel="stylesheet" href="../assets/css/layout.css?v=20260731-voice-projects" />
-<link rel="stylesheet" href="../assets/css/components.css?v=20260623-figure-fit" />
-<link rel="stylesheet" href="../assets/css/prose.css" />
+<link rel="stylesheet" href="../assets/css/base.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/layout.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/components.css?v=20261201" />
+<link rel="stylesheet" href="../assets/css/prose.css?v=20261201" />
+<link rel="icon" href="../assets/img/brand/codex-app-logo.png" />
 </head>
 <body data-title="App 第 02 章 · 项目、线程和三种模式" data-chapter="app-02-threads">
 <header class="site-header" id="site-header"></header>
@@ -59,6 +60,10 @@
       <li><strong>归档或保留。</strong>重要线程 pin 住,普通线程完成后归档,以后列表不会乱。</li>
     </ol>
     <p>如果一个线程已经聊得很长、方向变了,就开新线程。新线程不是浪费,它能让 Codex 少背旧上下文。</p>
+
+    <h2 id="fork-recover">试另一种方案,不必丢掉原对话</h2>
+    <p>新版可从本地对话标题菜单分叉,相当于带着已有背景另开一次尝试。Git 项目还可以选择新 Worktree。分叉不是自动备份所有文件,重要改动仍要检查与提交。</p>
+    <p>同一 ChatGPT 账号下,最近 24 小时内活跃且仍中断的合资格本地对话可自动恢复。重新打开后先看原任务结果,特别是发信、推送或部署,不要急着重复下令。<a href="./13-current-updates.html#desktop">本次版本范围与官方来源</a></p>
 
     <h2 id="share-thread">分享线程:给别人看过程,不是开放电脑</h2>
     <p>macOS 桌面端可以把本地 Codex 线程生成一份<strong>静态只读快照</strong>。在线程里点 Share,或在支持的位置输入 <code>/share</code>,选择访问范围,再复制链接。它不会让别人进入你的项目或操作电脑,原线程后续变化也不会自动更新到旧快照。</p>
@@ -207,9 +212,9 @@
 
 <footer class="site-footer" id="site-footer"></footer>
 
-<script src="../assets/js/nav.js?v=20261029-october"></script>
+<script src="../assets/js/nav.js?v=20261201"></script>
 <script src="../assets/js/progress.js"></script>
 <script src="../assets/js/toc.js"></script>
-<script src="../assets/js/code.js"></script>
+<script src="../assets/js/code.js?v=20261201"></script>
 </body>
 </html>

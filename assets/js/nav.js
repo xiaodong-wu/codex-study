@@ -3,7 +3,7 @@
   'use strict';
 
   const STORAGE_KEY = 'codex-tutorial-read';
-  const PARTIAL_VERSION = '20261029-october';
+  const PARTIAL_VERSION = '20261201';
   const PARTIAL_CACHE_PREFIX = 'codex-tutorial-partial:';
 
   function getReadSet() {
@@ -79,7 +79,8 @@
           <a class="nav-link nav-link--hide-on-mobile" href="${base}index.html">首页</a>
           <a class="nav-link nav-link--hide-on-mobile" href="${base}app/00-overview.html">桌面端 App</a>
           <a class="nav-link nav-link--hide-on-mobile" href="${base}chapters/00-intro.html">CLI 教程</a>
-          <a class="nav-link nav-link--hide-on-mobile" href="${base}appendix/a-prompt-library.html">提示词库</a>
+          <a class="nav-link nav-link--hide-on-mobile" href="${base}app/13-current-updates.html">更新记录</a>
+          <a class="nav-link nav-link--search" href="${base}appendix/d-pitfalls-index.html">查问题</a>
         </div>
       </div>
       <div class="read-progress"></div>`;
@@ -142,11 +143,10 @@
     const link = root.querySelector(`[data-chapter="${current}"]`);
     if (link) {
       link.classList.add('is-active');
-      // 滚到可见
-      const rect = link.getBoundingClientRect();
-      if (rect.top < 80 || rect.top > window.innerHeight - 80) {
-        link.scrollIntoView({ block: 'center' });
-      }
+      link.setAttribute('aria-current', 'page');
+      const archive = link.closest('details');
+      if (archive) archive.open = true;
+      root.scrollTop = Math.max(0, link.offsetTop - root.clientHeight / 2);
     }
   }
 
@@ -184,53 +184,54 @@
   }
 
   function bindMobileToggle() {
-    const btn = document.querySelector('.nav-toggle');
     const sidebar = document.getElementById('sidebar');
-    if (!btn || !sidebar) return;
-    if (btn.dataset.bound === 'true') return;
-    btn.dataset.bound = 'true';
-    let scrim = document.querySelector('.sidebar-scrim');
-    if (!scrim) {
-      scrim = document.createElement('div');
-      scrim.className = 'sidebar-scrim';
-      scrim.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(scrim);
+    if (!sidebar) return;
+    const media = window.matchMedia('(max-width: 820px)');
+    const button = () => document.querySelector('.nav-toggle');
+    if (document.body.dataset.navBound === 'true') {
+      button()?.setAttribute('aria-expanded', String(sidebar.classList.contains('is-open')));
+      return;
     }
-    function open() {
-      const currentBtn = document.querySelector('.nav-toggle');
-      sidebar.classList.add('is-open');
-      scrim.classList.add('is-open');
-      currentBtn?.setAttribute('aria-expanded', 'true');
-      currentBtn?.setAttribute('aria-label', '关闭目录');
-      document.body.style.overflow = 'hidden';
+    document.body.dataset.navBound = 'true';
+    const scrim = document.createElement('div');
+    scrim.className = 'sidebar-scrim';
+    scrim.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(scrim);
+    function setOpen(open, restoreFocus = true) {
+      sidebar.classList.toggle('is-open', open);
+      scrim.classList.toggle('is-open', open);
+      sidebar.inert = media.matches && !open;
+      button()?.setAttribute('aria-expanded', String(open));
+      button()?.setAttribute('aria-label', open ? '关闭目录' : '打开目录');
+      document.body.style.overflow = open ? 'hidden' : '';
+      document.querySelectorAll('main, .content, .toc, #site-footer').forEach(el => { el.inert = open; });
+      if (open) {
+        sidebar.setAttribute('role', 'dialog');
+        sidebar.setAttribute('aria-modal', 'true');
+        sidebar.setAttribute('aria-label', '教程目录');
+        sidebar.querySelector('button, a')?.focus();
+      } else {
+        sidebar.removeAttribute('role');
+        sidebar.removeAttribute('aria-modal');
+        if (restoreFocus && media.matches) button()?.focus();
+      }
     }
-    function close() {
-      const currentBtn = document.querySelector('.nav-toggle');
-      sidebar.classList.remove('is-open');
-      scrim.classList.remove('is-open');
-      currentBtn?.setAttribute('aria-expanded', 'false');
-      currentBtn?.setAttribute('aria-label', '打开目录');
-      document.body.style.overflow = '';
-    }
-    btn.addEventListener('click', () => {
-      sidebar.classList.contains('is-open') ? close() : open();
+    document.addEventListener('click', event => {
+      if (event.target.closest('.nav-toggle')) setOpen(!sidebar.classList.contains('is-open'));
+      if (event.target.closest('.sidebar__close') || event.target === scrim) setOpen(false);
+      if (media.matches && event.target.closest('#sidebar a')) setOpen(false, false);
     });
-    if (scrim.dataset.bound !== 'true') {
-      scrim.dataset.bound = 'true';
-      scrim.addEventListener('click', close);
-    }
-    if (sidebar.dataset.bound !== 'true') {
-      sidebar.dataset.bound = 'true';
-      sidebar.addEventListener('click', e => {
-        if (e.target.closest('a')) close();
-      });
-    }
-    if (document.body.dataset.navKeyBound !== 'true') {
-      document.body.dataset.navKeyBound = 'true';
-      window.addEventListener('keydown', e => {
-        if (e.key === 'Escape') close();
-      });
-    }
+    window.addEventListener('keydown', event => {
+      if (!sidebar.classList.contains('is-open')) return;
+      if (event.key === 'Escape') setOpen(false);
+      if (event.key !== 'Tab') return;
+      const items = [...sidebar.querySelectorAll('button, a, summary')].filter(el => el.getClientRects().length);
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    });
+    media.addEventListener('change', () => setOpen(false, false));
+    setOpen(false, false);
   }
 
   // 启动
